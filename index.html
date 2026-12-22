@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>屋樹人社會技巧課</title>
-<meta name="claude:search" content="以屋樹人繪圖測驗（HTP）的房子、樹、人象徵設計的特殊教育社會技巧互動教材。畫面是家裡、學校、社區三個黑白線條插畫場景，裡面有許多做著不同動作的人物；學生點選任何一個人，會先看到心理投射短評與引導提問，再看到可操作的建議做法、句型卡與課程活動。像一本可以點的繪本，也是社交技巧教案庫。">
+<meta name="claude:search" content="以屋樹人繪圖測驗（HTP）的房子、樹、人象徵設計的特殊教育社會技巧互動教材。畫面是家裡（客廳、臥室、廚房、浴室、餐桌）、學校（教室、操場、遊戲器材區、圖書館）、社區（公園、便利商店、車站）共 12 個黑白線條插畫場景，裡面有許多做著不同動作的人物；學生點選任何一個人，會先看到心理投射短評與引導提問，再看到可操作的建議做法、句型卡與課程活動。像一本可以點的繪本，也是社交技巧教案庫。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -34,6 +34,10 @@ header p{margin:6px 0 0;color:var(--soft);max-width:62ch}
 nav{display:flex;gap:8px;flex-wrap:wrap}
 nav button{font:inherit;font-size:17px;min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 nav button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.subs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.subs button{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.subs button[aria-selected=true]{border-color:var(--ink);font-weight:700}
+.subs button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .fig:focus{outline:none}.fig:focus-visible .ring{opacity:.45}
 main{display:grid;gap:20px;padding-bottom:28px}
@@ -130,17 +134,18 @@ footer{padding-top:18px;padding-bottom:28px;color:var(--soft);font-size:14px}
 <header class="band">
   <div>
     <h1>屋樹人社會技巧課</h1>
-    <p>走進家裡、學校和社區，挑一個你最有感覺的人點點看。先聽聽這個人可能的心情，再一起學可以怎麼做。</p>
+    <p>走進家裡、學校和社區的 12 個地方，挑一個你最有感覺的人點點看。先聽聽這個人可能的心情，再一起學可以怎麼做。</p>
   </div>
   <nav role="tablist" aria-label="選擇場景">
-    <button id="t-home" role="tab" data-s="home">家裡</button>
-    <button id="t-school" role="tab" data-s="school">學校</button>
-    <button id="t-community" role="tab" data-s="community">社區生活</button>
+    <button id="t-home" type="button" role="tab" data-s="home">家裡</button>
+    <button id="t-school" type="button" role="tab" data-s="school">學校</button>
+    <button id="t-community" type="button" role="tab" data-s="community">社區生活</button>
   </nav>
 </header>
 
 <main class="band">
   <div>
+    <div class="subs" id="subs" role="tablist" aria-label="選擇地點"></div>
     <div class="stage"><div class="sc"><svg id="scene" viewBox="0 0 1200 660" role="img" aria-label="場景插畫"></svg></div></div>
     <p class="hint" id="hint">畫面是黑白線條，每一個人都可以點。不用想太多，選第一眼注意到的人。手機上可以左右滑動畫面。</p>
   </div>
@@ -254,7 +259,8 @@ const LEGS={
  st:[[-5,-18,-6,0],[5,-18,6,0]],walk:[[-3,-18,-10,0],[6,-18,11,0]],run:[[-8,-20,-20,-6],[10,-22,15,0]],
  kick:[[-5,-18,-6,0],[12,-22,25,-12]],brace:[[-8,-18,-13,0],[6,-18,8,0]],
  sit:[[12,-25,12,0],[15,-25,16,0]],sitg:[[12,-8,24,-3],[14,-8,27,-3]],
- knees:[[10,-34,12,0],[13,-34,15,0]],crouch:[[10,-26,6,0],[14,-24,15,0]]
+ knees:[[10,-34,12,0],[13,-34,15,0]],crouch:[[10,-26,6,0],[14,-24,15,0]],
+ xleg:[[-3,-18,6,0],[3,-18,-6,0]],back:[[-8,-18,-14,0],[4,-18,4,0]],dangle:[[-5,-18,-8,-2],[5,-18,9,-4]]
 };
 const POSE={
  stand:{A:[[-13,-50,-14,-38],[13,-50,14,-38]],L:'st'},
@@ -289,7 +295,39 @@ const POSE={
  bow:{A:[[-10,-50,-6,-38],[10,-50,6,-38]],L:'st',lean:32},
  lift:{A:[[-12,-50,-12,-38],[16,-66,18,-80]],L:'st'},
  cane:{A:[[-12,-50,-12,-38],[14,-50,20,-36]],L:'st',lean:6},
- sill:{A:[[-13,-50,-14,-38],[16,-58,23,-60]],L:'st'}
+ sill:{A:[[-13,-50,-14,-38],[16,-58,23,-60]],L:'st'},
+ tablet:{A:[[-6,-48,8,-54],[12,-48,16,-56]],L:'sit',dy:12},
+ hold:{A:[[-6,-50,8,-52],[14,-52,17,-54]],L:'st'},
+ knock:{A:[[-12,-50,-12,-38],[16,-64,24,-70]],L:'st'},
+ hug:{A:[[4,-52,10,-46],[12,-52,14,-44]],L:'knees',dy:20,lean:8},
+ wash:{A:[[-6,-50,8,-46],[12,-50,18,-46]],L:'st'},
+ reach:{A:[[-12,-50,-12,-38],[18,-58,30,-54]],L:'st',lean:8},
+ reachup:{A:[[-12,-50,-12,-38],[16,-66,26,-80]],L:'st'},
+ talk:{A:[[-12,-50,-12,-38],[16,-56,22,-66]],L:'st'},
+ stir:{A:[[-12,-50,-12,-38],[16,-52,24,-48]],L:'st'},
+ urgent:{A:[[-10,-48,-2,-40],[10,-48,2,-40]],L:'xleg'},
+ brush:{A:[[-12,-50,-12,-38],[12,-60,6,-73]],L:'st'},
+ push:{A:[[-10,-46,4,-42],[16,-50,28,-46]],L:'sit',dy:12,lean:-8},
+ eat:{A:[[-10,-46,4,-42],[12,-58,4,-72]],L:'sit',dy:12,lean:6},
+ eat2:{A:[[-12,-50,-12,-38],[12,-58,4,-72]],L:'st'},
+ thank:{A:[[-11,-56,0,-62],[11,-56,0,-62]],L:'sit',dy:12},
+ nap:{A:[[-4,-52,14,-50],[10,-52,22,-50]],L:'sit',dy:12,lean:48},
+ side:{A:[[-10,-46,4,-42],[12,-50,18,-44]],L:'sit',dy:12,lean:16},
+ turn:{A:[[-10,-46,4,-42],[14,-56,20,-64]],L:'sit',dy:12,lean:-8},
+ borrow:{A:[[-10,-46,4,-42],[18,-54,32,-54]],L:'sit',dy:12},
+ paper:{A:[[-6,-52,6,-58],[12,-54,16,-60]],L:'st'},
+ swing:{A:[[-14,-70,-14,-90],[14,-70,14,-90]],L:'sit',dy:12},
+ hang:{A:[[-12,-80,-10,-100],[12,-80,10,-100]],L:'dangle'},
+ hurt:{A:[[-6,-46,8,-36],[8,-46,16,-36]],L:'sitg',dy:30,lean:20},
+ dig:{A:[[-6,-46,10,-36],[10,-46,22,-34]],L:'sitg',dy:30,lean:16},
+ shout:{A:[[-12,-62,-6,-74],[12,-62,6,-74]],L:'sit',dy:12},
+ tantrum:{A:[[-16,-70,-20,-86],[16,-70,20,-86]],L:'sitg',dy:30},
+ count:{A:[[-8,-50,4,-50],[12,-50,14,-50]],L:'st',lean:10},
+ stop:{A:[[-12,-50,-12,-38],[18,-60,26,-68]],L:'back',lean:-10},
+ crys:{A:[[-14,-60,-5,-77],[14,-60,5,-77]],L:'st'},
+ shove:{A:[[-12,-50,-12,-38],[18,-58,28,-62]],L:'st',lean:6},
+ readtog:{A:[[-6,-48,8,-52],[12,-48,18,-54]],L:'sit',dy:12},
+ shh:{A:[[-12,-50,-12,-38],[10,-62,2,-74]],L:'st'}
 };
 const pl=(p,c,w)=>`<polyline points="${p}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const MOUTH={
@@ -300,12 +338,12 @@ const MOUTH={
  laugh:'<path d="M-5,-76q5,7 10,0z" fill="#222"/>'
 };
 function face(e){
- let ey=e==='down'?-78.5:-80, s='';
- if(e==='calm')s+='<path d="M-6.5,-80q2,-2 4,0M2.5,-80q2,-2 4,0" fill="none" stroke="#2b2b33" stroke-width="1.5" stroke-linecap="round"/>';
+ let ey=e==='down'?-78.5:e==='up'?-82:-80, s='';
+ if(e==='calm'||e==='shut')s+='<path d="M-6.5,-80q2,-2 4,0M2.5,-80q2,-2 4,0" fill="none" stroke="#2b2b33" stroke-width="1.5" stroke-linecap="round"/>';
  else s+=`<circle cx="-4.5" cy="${ey}" r="1.8" fill="#2b2b33"/><circle cx="4.5" cy="${ey}" r="1.8" fill="#2b2b33"/>`;
   if(e==='angry'||e==='upset')s+='<path d="M-7.5,-86l5,2M7.5,-86l-5,2" stroke="#2b2b33" stroke-width="1.6" stroke-linecap="round"/>';
  if(e==='cry')s+='<path d="M-5,-78q-1.5,4 0,6q1.5,-2 0,-6M5,-78q-1.5,4 0,6q1.5,-2 0,-6" fill="#fff" stroke="#222" stroke-width="1"/>';
- const m={angry:'flat',upset:'open',cry:'sad',worry:'sad',calm:'smile',down:'flat',wow:'open'}[e]||e||'smile';
+ const m={shut:'sad',up:'open',angry:'flat',upset:'open',cry:'sad',worry:'sad',calm:'smile',down:'flat',wow:'open'}[e]||e||'smile';
  return s+MOUTH[m];
 }
 function prop(t,h,dy){
@@ -324,6 +362,15 @@ function prop(t,h,dy){
  case 'item':return `<rect x="${x-3}" y="${y-8}" width="9" height="11" rx="1" fill="#f2b33d"/>`;
  case 'snack':return `<path d="M${x-3},${y-9}h10l-1,13h-8z" fill="#ef7fa8"/><path d="M${x-2},${y-5}h8" stroke="#fff"/>`;
  case 'cane':return `<path d="M${x},${y}L${x+3},${-dy}" stroke="#7a5a3a" stroke-width="2.6" stroke-linecap="round"/>`;
+ case 'tablet':return `<rect x="${x-14}" y="${y-10}" width="20" height="14" rx="2"/>`;
+ case 'sbag':return `<rect x="${x-8}" y="${y-6}" width="18" height="20" rx="3"/><path d="M${x-8},${y+2}h18"/>`;
+ case 'bear':return `<circle cx="${x-2}" cy="${y-14}" r="6"/><circle cx="${x-7}" cy="${y-19}" r="2.5"/><circle cx="${x+3}" cy="${y-19}" r="2.5"/><ellipse cx="${x-2}" cy="${y-3}" rx="7" ry="8"/>`;
+ case 'tbrush':return `<path d="M${x},${y}l8,10"/><rect x="${x-3}" y="${y-3}" width="5" height="3"/>`;
+ case 'pan':return `<path d="M${x},${y}h10"/><ellipse cx="${x+20}" cy="${y+1}" rx="10" ry="3"/>`;
+ case 'paper':return `<rect x="${x-14}" y="${y-12}" width="18" height="22"/><path d="M${x-11},${y-6}h12M${x-11},${y-1}h12M${x-11},${y+4}h8"/>`;
+ case 'coins':return `<circle cx="${x-4}" cy="${y-3}" r="3"/><circle cx="${x+2}" cy="${y-1}" r="3"/>`;
+ case 'trash':return `<path d="M${x-2},${y+2}l8,-3l2,6l-8,3z"/>`;
+ case 'case':return `<rect x="${x-8}" y="${y}" width="18" height="24" rx="3"/><path d="M${x-2},${y}v-3h6v3"/>`;
  }
  return '';
 }
@@ -341,116 +388,195 @@ function person(o){
  u+=pr?`<g class="mono">${pr}</g>`:'';
  const s=o.s||1;
  const body=`<g class="body">${g}<g transform="translate(0,${dy}) rotate(${p.lean||0},0,-36)">${u}</g></g>`;
- const tr=`translate(${o.x},${o.y}) scale(${o.f?-s:s},${s})`;
+ const tr=`translate(${o.x},${o.y})${o.rot?` rotate(${o.rot})`:''} scale(${o.f?-s:s},${s})`;
  if(!o.id)return `<g class="deco" transform="${tr}">${body}</g>`;
  return `<g class="fig" data-id="${o.id}" tabindex="0" role="button" aria-label="${o.n}" transform="${tr}"><rect x="-26" y="-108" width="52" height="114" fill="transparent"/><ellipse class="ring" cx="0" cy="1" rx="24" ry="6.5"/>${body}</g>`;
 }
 
-const DEFS=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient></defs>`;
-const sky=`<rect width="1200" height="660" fill="url(#sky)"/><circle class="sun" cx="1090" cy="80" r="42"/><g class="cloud"><ellipse cx="200" cy="82" rx="62" ry="19"/><ellipse cx="236" cy="68" rx="38" ry="22"/><ellipse cx="770" cy="104" rx="70" ry="17"/><ellipse cx="806" cy="90" rx="40" ry="20"/></g>`;
-const tree=(x,y,r)=>`<circle class="leaf" cx="${x}" cy="${y}" r="${r}"/><circle class="leaf" cx="${x-r*.75}" cy="${y+r*.3}" r="${r*.62}"/><circle class="leaf" cx="${x+r*.75}" cy="${y+r*.3}" r="${r*.62}"/><circle class="leaf2" cx="${x-r*.3}" cy="${y-r*.35}" r="${r*.38}"/><circle class="leaf2" cx="${x+r*.55}" cy="${y-r*.05}" r="${r*.22}"/><circle class="leaf2" cx="${x-r*.9}" cy="${y+r*.15}" r="${r*.2}"/>`;
 const range=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const sky=`<rect width="1200" height="660"/><g class="cloud"><ellipse cx="200" cy="82" rx="62" ry="19"/><ellipse cx="236" cy="68" rx="38" ry="22"/><ellipse cx="770" cy="104" rx="70" ry="17"/><ellipse cx="806" cy="90" rx="40" ry="20"/></g>`;
+const tree=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}"/><circle cx="${x-r*.75}" cy="${y+r*.3}" r="${r*.62}"/><circle cx="${x+r*.75}" cy="${y+r*.3}" r="${r*.62}"/>`;
+const ROOM=`<rect width="1200" height="660"/><path d="M110,40V450H1090V40Z"/><path d="M110,450L0,660M1090,450L1200,660M110,40L0,0M1090,40L1200,0"/>`+range(8,i=>{const x=180+i*120;return `<path d="M${x},450L${600+(x-600)*1.9},660"/>`});
+const win=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/><path d="M${x+w/2},${y}v${h}M${x},${y+h/2}h${w}"/>`;
+const door=(x,y,w,h,o)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`+(o?`<path d="M${x+w},${y}L${x+w+o},${y+14}V${y+h+10}L${x+w},${y+h}Z"/>`:`<circle cx="${x+w-14}" cy="${y+h/2}" r="4"/>`);
+const desk=(x,y,w,f=450)=>`<rect x="${x}" y="${y}" width="${w}" height="10" rx="2"/><rect x="${x+8}" y="${y+10}" width="6" height="${f-y-10}"/><rect x="${x+w-14}" y="${y+10}" width="6" height="${f-y-10}"/>`;
+const table=(x,y,w,f)=>`<rect x="${x}" y="${y}" width="${w}" height="12" rx="3"/><rect x="${x+12}" y="${y+12}" width="8" height="${f-y-12}"/><rect x="${x+w-20}" y="${y+12}" width="8" height="${f-y-12}"/>`;
+const books=(x,y,w)=>{let s='',cx=x+4,i=0;while(cx<x+w-14){const bw=8+(i*7%9),bh=26+(i*11%14);s+=`<rect x="${cx}" y="${y-bh}" width="${bw}" height="${bh}"/>`;cx+=bw+2;i++}return s};
+const shelf=(x,y,w,h,n)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`+range(n,i=>{const yy=y+(i+1)*h/n;return `<path d="M${x},${yy}h${w}"/>`+books(x,yy,w)});
+const plant=(x,y)=>`<path d="M${x-30},${y-50}h60l-8,50h-44z"/><path d="M${x},${y-50}v-40"/><circle cx="${x}" cy="${y-110}" r="34"/><circle cx="${x-28}" cy="${y-88}" r="22"/><circle cx="${x+28}" cy="${y-88}" r="22"/>`;
+const bench=(x,y,w)=>`<rect x="${x}" y="${y-30}" width="${w}" height="8" rx="3"/><rect x="${x}" y="${y}" width="${w}" height="8" rx="3"/><rect x="${x+8}" y="${y+8}" width="6" height="20"/><rect x="${x+w-14}" y="${y+8}" width="6" height="20"/>`;
+const out=`${sky}<path d="M0,440Q240,360 520,420Q800,370 1200,420V660H0Z"/><path d="M0,452H1200"/>`;
 
+const CATS={
+ home:{label:'家裡',subs:['living','bedroom','kitchen','bath','dining']},
+ school:{label:'學校',subs:['classroom','field','play','library']},
+ community:{label:'社區生活',subs:['park','store','station']}
+};
 const S={
-home:{label:'家裡',
-bg:sky+`<path class="hill" d="M0,440Q180,330 400,420Q620,350 840,420Q1020,360 1200,410V660H0Z"/><rect class="grass" y="450" width="1200" height="210"/><path class="grass2" d="M0,540Q300,515 600,545T1200,530V660H0Z"/>
-<g class="wood">${range(12,i=>`<rect x="${770+i*38}" y="436" width="8" height="54" rx="2"/>`)}<rect x="760" y="448" width="440" height="6"/><rect x="760" y="470" width="440" height="6"/></g>
-<path class="path" d="M705,508Q660,560 600,600Q565,628 560,660H680Q680,628 712,600Q760,560 764,508Z"/>
-<rect class="roofd" x="540" y="96" width="36" height="74"/><g class="cloud" opacity=".85"><circle cx="560" cy="80" r="12"/><circle cx="574" cy="60" r="9"/><circle cx="590" cy="44" r="7"/></g>
-<rect class="wall" x="96" y="206" width="568" height="278" rx="4"/><rect class="room" x="114" y="222" width="532" height="118"/><rect class="room2" x="114" y="352" width="532" height="116"/>
-<rect class="wood" x="96" y="340" width="568" height="12"/><rect class="wood" x="96" y="468" width="568" height="14"/><rect class="wall" x="378" y="222" width="12" height="118"/><rect class="wall" x="404" y="352" width="12" height="116"/>
-<path class="roof" d="M68,216L380,68L692,216Z"/><rect class="roofd" x="82" y="206" width="596" height="12" rx="4"/><circle class="win" cx="380" cy="156" r="24"/><path class="sw" d="M356,156h48M380,132v48" stroke-width="4"/>
-<rect class="win" x="150" y="244" width="80" height="60" rx="3"/><path class="sw" d="M190,244v60M150,274h80" stroke-width="4" fill="none"/><path class="acc" d="M142,238h20q-8,34 2,72h-22z" opacity=".85"/><path class="acc" d="M238,238h-20q8,34 -2,72h22z" opacity=".85"/>
-<rect class="f1" x="292" y="306" width="82" height="28" rx="6"/><rect class="wt" x="296" y="298" width="26" height="12" rx="5"/><rect class="wood" x="292" y="330" width="6" height="10"/><rect class="wood" x="368" y="330" width="6" height="10"/>
-<rect class="wood" x="428" y="260" width="116" height="6"/><rect class="acc" x="436" y="236" width="9" height="24"/><rect class="f1" x="447" y="240" width="8" height="20"/><rect class="f2" x="457" y="232" width="10" height="28"/><rect class="f1" x="480" y="242" width="9" height="18"/>
-<rect x="596" y="236" width="36" height="46" rx="2" fill="#fff" opacity=".7"/><circle class="f2" cx="614" cy="256" r="9"/>
-<ellipse class="f2" cx="560" cy="324" rx="48" ry="22"/><ellipse class="f2" cx="560" cy="312" rx="36" ry="12" opacity=".7"/>
-<rect class="dark" x="128" y="384" width="74" height="46" rx="3"/><rect class="win" x="133" y="389" width="64" height="36" opacity=".6"/><rect class="wood" x="124" y="430" width="84" height="38"/>
-<ellipse class="f1" cx="300" cy="466" rx="92" ry="6" opacity=".4"/><rect class="f1" x="222" y="402" width="160" height="42" rx="12" opacity=".75"/>
-<rect class="metal" x="560" y="402" width="82" height="66"/><rect class="dark" x="570" y="394" width="30" height="10" rx="2"/><path class="sk" d="M512,352v26" stroke-width="2"/><path class="f2" d="M496,378h32l-6,10h-20z"/>
-<rect class="wall" x="664" y="318" width="72" height="166"/><rect class="dark" x="676" y="348" width="46" height="120" opacity=".55"/><path class="f1" d="M722,348L744,342L744,474L722,468Z"/><path class="roof" d="M650,322L752,322L742,304L660,304Z"/>
-<rect class="metal" x="648" y="482" width="108" height="12"/><rect class="metal" x="638" y="494" width="128" height="12" opacity=".85"/>
-<rect class="dark" x="508" y="546" width="26" height="20" rx="4"/><rect class="wood" x="518" y="566" width="6" height="40"/>
-<path class="trunk" d="M985,474Q996,380 990,290L1032,290Q1026,380 1042,474Z"/><path class="trunk" d="M996,330Q950,320 896,316L894,328Q950,334 996,346Z"/>${tree(1012,214,104)}
-${range(6,i=>`<path d="M${1050+i*14},590v-18" stroke="#3f8d3f" stroke-width="3"/><circle cx="${1050+i*14}" cy="570" r="6" fill="${['#e2553f','#f2b33d','#ef7fa8'][i%3]}"/>`)}`,
-fg:`<rect class="wood" x="450" y="424" width="124" height="10" rx="3"/><rect class="wood" x="460" y="434" width="7" height="34"/><rect class="wood" x="558" y="434" width="7" height="34"/><ellipse cx="476" cy="422" rx="10" ry="3" fill="#fff"/><ellipse cx="548" cy="422" rx="10" ry="3" fill="#fff"/><circle cx="866" cy="552" r="4" fill="#cdb38a" opacity=".7"/><circle cx="874" cy="546" r="3" fill="#cdb38a" opacity=".6"/>`,
+living:{label:'客廳',
+bg:ROOM+win(500,110,200,150)+`<path d="M490,104h20q-6,80 4,166h-24zM710,104h-20q6,80 -4,166h24z"/><rect x="230" y="120" width="120" height="90"/><path d="M250,190v-35l40,-22l40,22v35zM282,190v-20h16v20"/>`+door(930,200,110,250,34)+`<rect x="520" y="390" width="200" height="60"/><rect x="545" y="300" width="150" height="86" rx="4"/><path d="M620,386v4"/><path d="M140,450V250M120,250h40l-8,-30h-24z"/><ellipse cx="460" cy="560" rx="260" ry="36"/>`,
+fg:'',
 figs:[
- {id:'h1',x:262,y:340,s:.82,f:1,pose:'sill',face:'wow',v:[0,3,0,0]},
- {id:'h2',x:556,y:340,s:.82,pose:'sit',face:'down',props:['phones'],v:[2,4,1,1]},
- {id:'h3',x:250,y:468,s:.82,pose:'pull',face:'upset',props:['remote'],v:[4,1,2,2]},
- {id:'h4',x:344,y:468,s:.82,f:1,pose:'cross',face:'angry',v:[3,2,0,1]},
- {id:'h5',x:512,y:468,s:.82,pose:'serve',face:'smile',props:['bowl'],v:[1,7,3,0]},
- {id:'h9',x:700,y:494,s:.9,pose:'knees',face:'worry',v:[5,6,2,0]},
- {id:'h6',x:832,y:566,pose:'sweep',face:'smile',props:['broom'],v:[0,8,4,2]},
- {id:'h7',x:926,y:334,s:.78,pose:'branch',face:'smile',v:[2,0,3,1]},
- {id:'h8',x:1150,y:604,f:1,pose:'water',face:'calm',props:['can'],v:[4,5,1,3]},
- {id:'h10',x:612,y:632,s:1.1,pose:'wave',face:'laugh',props:['bag'],v:[1,0,0,2]}
+ {id:'hl2',x:206,y:452,s:1.15,pose:'peek',face:'worry'},
+ `<rect x="170" y="372" width="300" height="56" rx="14"/><rect x="160" y="418" width="320" height="34" rx="10"/><rect x="146" y="392" width="30" height="60" rx="10"/><rect x="464" y="392" width="30" height="60" rx="10"/>`,
+ {id:'hl1',x:400,y:444,pose:'tablet',face:'down',props:['tablet']},
+ {id:'h3',x:310,y:612,pose:'pull',face:'upset',props:['remote']},
+ {id:'h4',x:420,y:612,f:1,pose:'cross',face:'angry'},
+ {id:'h9',x:860,y:520,pose:'knees',face:'worry'},
+ {id:'h10',x:986,y:464,s:1.05,pose:'wave',face:'laugh',props:['bag']},
+ plant(1125,620),
+ {id:'h8',x:1046,y:620,pose:'water',face:'calm',props:['can']}
 ]},
-school:{label:'學校',
-bg:sky+`<path class="hill" d="M0,430Q240,350 520,420Q800,360 1200,420V660H0Z"/><rect class="grass" y="440" width="1200" height="40"/><rect class="court" y="476" width="1200" height="184"/>
-<path d="M-20,640Q600,520 1220,640" fill="none" stroke="#fff" stroke-width="4" opacity=".55"/><path d="M-20,600Q600,500 1220,600" fill="none" stroke="#fff" stroke-width="4" opacity=".4"/>
-<rect class="bwall" x="870" y="78" width="80" height="80"/><circle class="wt" cx="910" cy="112" r="22" stroke="#5f7485" stroke-width="3"/><path d="M910,112v-14M910,112h10" stroke="#2d3440" stroke-width="3" stroke-linecap="round"/>
-<rect class="bwall" x="640" y="150" width="540" height="330"/><rect class="roofd" x="628" y="140" width="564" height="16" rx="3"/>
-${range(5,i=>`<rect class="win" x="${672+i*100}" y="176" width="70" height="72" rx="3"/><path d="M${707+i*100},176v72" stroke="#fff" stroke-width="4"/>`)}
-<rect class="room" x="672" y="284" width="476" height="184" rx="3"/><rect class="wood" x="754" y="300" width="212" height="82" rx="3"/><rect class="board" x="760" y="306" width="200" height="70"/><text class="lbl" x="860" y="347" text-anchor="middle">社會技巧課</text>
-<circle class="wt" cx="1090" cy="318" r="14" stroke="#5f7485" stroke-width="2"/><rect class="wood" x="640" y="468" width="540" height="12"/>
-<rect class="metal" x="1162" y="498" width="26" height="70" rx="3"/><rect class="metal" x="1156" y="494" width="38" height="8" rx="3"/>
-${tree(300,196,112)}
-<rect class="metal" x="716" y="430" width="6" height="190"/><path class="metal" d="M706,430l26,-16v40z"/><path d="M744,420q10,14 0,28M754,412q16,22 0,44" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round"/>
-<rect class="wood" x="502" y="468" width="136" height="8" rx="3"/><rect class="wood" x="504" y="496" width="132" height="8" rx="3"/><rect class="wood" x="512" y="504" width="6" height="18"/><rect class="wood" x="622" y="504" width="6" height="18"/>
-<path d="M352,604V548H420V604" fill="none" stroke="#fff" stroke-width="4"/><path d="M360,556l52,0M360,568l52,0M360,580l52,0M360,592l52,0M372,548v56M386,548v56M400,548v56" stroke="#fff" stroke-width="1" opacity=".7"/>`,
-fg:`<path class="trunk" d="M268,474Q282,380 276,286L326,286Q320,380 336,474Z"/><path class="trunk" d="M256,474q20,-10 30,-20M346,474q-20,-10 -30,-20" stroke="var(--trunk)" stroke-width="8" fill="none"/>
-<rect class="wood" x="956" y="428" width="98" height="10" rx="2"/><rect class="wood" x="964" y="438" width="6" height="30"/><rect class="wood" x="1040" y="438" width="6" height="30"/>
-<rect class="wood" x="800" y="428" width="98" height="10" rx="2"/><rect class="wood" x="808" y="438" width="6" height="30"/><rect class="wood" x="884" y="438" width="6" height="30"/>
-<circle cx="420" cy="602" r="10" fill="#fff" stroke="#2d3440" stroke-width="2"/><path d="M414,598l6,3l6,-3M420,601v8" stroke="#2d3440" stroke-width="1.5" fill="none"/>
-<rect x="764" y="612" width="18" height="12" rx="2" fill="#3d8bd9" transform="rotate(-18 773 618)"/><rect x="806" y="616" width="20" height="10" rx="2" fill="#f2b33d" transform="rotate(12 816 621)"/><rect x="786" y="624" width="16" height="10" rx="2" fill="#3fae94"/>`,
+bedroom:{label:'臥室',
+bg:ROOM+win(150,130,170,150)+`<path d="M410,260h170M410,200h170"/>`+books(410,260,170)+books(410,200,120)+desk(400,395,180)+`<rect x="430" y="330" width="50" height="60"/>`+door(630,230,100,220,-34)+`<rect x="1040" y="320" width="28" height="130" rx="6"/><rect x="760" y="405" width="300" height="40"/><rect x="760" y="390" width="282" height="20" rx="8"/><rect x="972" y="370" width="56" height="20" rx="8"/><rect x="770" y="445" width="8" height="10"/><rect x="1040" y="445" width="8" height="10"/><ellipse cx="160" cy="606" rx="60" ry="26"/><ellipse cx="160" cy="592" rx="44" ry="12"/><ellipse cx="520" cy="580" rx="200" ry="34"/>`,
+fg:'',
 figs:[
- {x:848,y:468,s:.82,pose:'sit',face:'smile',v:[1,6,2,0]},
- {id:'s1',x:1000,y:468,s:.82,pose:'raise',face:'laugh',v:[3,2,0,1]},
- {id:'s12',x:186,y:500,pose:'read',face:'calm',props:['book'],v:[0,4,1,0]},
- {id:'s4',x:328,y:474,pose:'peek',face:'worry',v:[4,3,2,2]},
- {id:'s11',x:566,y:520,pose:'cry',face:'cry',v:[2,0,4,3]},
- {id:'s3',x:62,y:640,pose:'watch',face:'flat',v:[1,8,0,1]},
- {id:'s2',x:452,y:608,f:1,pose:'kick',face:'laugh',v:[5,1,3,0]},
- {id:'s10',x:672,y:614,pose:'ears',face:'upset',v:[0,7,2,2]},
- {id:'s6',x:794,y:606,pose:'drop',face:'wow',v:[4,0,4,1]},
- {id:'s5',x:864,y:620,f:1,pose:'crouch',face:'smile',v:[3,5,1,0]},
- {id:'s9',x:968,y:628,f:1,pose:'point',face:'laugh',v:[1,2,0,2]},
- {id:'s8',x:1056,y:566,pose:'hips',face:'upset',v:[2,3,3,3]},
- {id:'s7',x:1122,y:574,pose:'run',face:'smile',v:[0,6,2,1]}
+ {id:'h1',x:350,y:470,s:1.05,f:1,pose:'sill',face:'wow'},
+ {id:'hb2',x:510,y:486,pose:'hold',face:'smile',props:['sbag']},
+ {id:'hb3',x:676,y:454,pose:'knock',face:'flat'},
+ {id:'hb1',x:880,y:384,rot:90,pose:'stand',face:'shut'},
+ `<path d="M862,368h86q8,0 8,10v12q0,10 -8,10h-86q-6,-16 0,-32z"/>`,
+ {id:'h2',x:160,y:610,pose:'sit',face:'down',props:['phones']},
+ {id:'hb4',x:350,y:624,pose:'hug',face:'worry',props:['bear']}
 ]},
-community:{label:'社區生活',
-bg:sky+`<g class="city">${[[600,300,70,130],[680,260,60,170],[750,320,80,110],[1150,290,60,140],[860,330,60,100],[440,330,60,100]].map(r=>`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}"/>`).join('')}</g>
-<rect class="walk" y="430" width="1200" height="166"/>${range(12,i=>`<path d="M${i*100},430v166" stroke="#fff" opacity=".25" stroke-width="2"/>`)}<rect class="metal" y="590" width="1200" height="10"/><rect class="road" y="600" width="1200" height="60"/>
-${range(5,i=>`<rect class="wt" x="${400+i*36}" y="604" width="22" height="52" opacity=".85"/>`)}
-<rect class="bwall" x="30" y="190" width="400" height="290"/><rect class="f2" x="30" y="190" width="400" height="44"/><rect class="acc" x="30" y="228" width="400" height="8"/><text class="lbl" x="170" y="220" text-anchor="middle" style="font-size:20px">便利商店</text>
-<rect class="glass" x="48" y="248" width="262" height="220"/>${range(3,i=>`<rect class="wood" x="${226}" y="${280+i*40}" width="78" height="5"/><rect class="f1" x="${232}" y="${262+i*40}" width="12" height="18"/><rect class="acc" x="${250}" y="${266+i*40}" width="10" height="14"/><rect class="f2" x="${266}" y="${260+i*40}" width="14" height="20"/>`)}
-<rect class="dark" x="322" y="250" width="88" height="218" opacity=".35"/><path class="glass" d="M410,250L462,262L462,460L410,468Z" opacity=".9" stroke="#8aa" stroke-width="2"/>
-<rect class="metal" x="368" y="470" width="8" height="126"/><rect class="dark" x="360" y="440" width="24" height="44" rx="4"/><circle cx="372" cy="450" r="5" fill="#e2553f"/><circle cx="372" cy="464" r="5" fill="#f2b33d" opacity=".4"/><circle cx="372" cy="476" r="5" fill="#3fae94" opacity=".4"/>
-<rect class="metal" x="578" y="330" width="206" height="12" rx="3"/><rect class="glass" x="590" y="342" width="184" height="110" opacity=".7"/><rect class="metal" x="586" y="342" width="6" height="200"/><rect class="metal" x="772" y="342" width="6" height="200"/>
-<rect class="wood" x="600" y="494" width="164" height="8" rx="3"/><rect class="metal" x="804" y="420" width="6" height="176"/><circle class="f1" cx="807" cy="418" r="20"/><text class="lbl" x="807" y="423" text-anchor="middle" style="font-size:13px">公車站</text>
-<path class="trunk" d="M996,500Q1006,410 1000,320L1036,320Q1030,410 1044,500Z"/>${tree(1016,250,104)}
-<rect class="wood" x="900" y="496" width="160" height="8" rx="3"/><rect class="wood" x="900" y="470" width="160" height="8" rx="3"/><rect class="wood" x="910" y="504" width="6" height="18"/><rect class="wood" x="1044" y="504" width="6" height="18"/>
-<path d="M232,468q-20,40 -8,90" fill="none" stroke="#888" stroke-width="1.5"/><ellipse cx="232" cy="452" rx="17" ry="21" fill="#e2553f"/><ellipse cx="226" cy="444" rx="5" ry="7" fill="#fff" opacity=".5"/>
-<path d="M1112,580q10,-6 18,0" fill="none" stroke="#2d3440" stroke-width="1.5"/>
-<g transform="translate(1146,594)"><ellipse cx="0" cy="-12" rx="16" ry="9" fill="#d9a066"/><circle cx="15" cy="-20" r="8" fill="#d9a066"/><path d="M19,-27l4,-6l2,8z" fill="#a8713e"/><circle cx="18" cy="-21" r="1.4" fill="#2b2b33"/><path d="M-10,-5v6M-4,-5v6M6,-5v6M12,-5v6" stroke="#d9a066" stroke-width="4" stroke-linecap="round"/><path d="M-16,-14q-8,-6 -6,-12" stroke="#d9a066" stroke-width="3" fill="none"/></g>
-<g transform="translate(990,606)"><path d="M10,40V18Q14,0 40,0H120Q146,0 156,18L170,26V40Z" fill="#3d8bd9"/><path d="M40,6H82V20H26Q30,6 40,6ZM90,6H118Q136,6 144,20H90Z" class="glass"/><circle cx="44" cy="42" r="12" fill="#2d3440"/><circle cx="136" cy="42" r="12" fill="#2d3440"/></g>`,
-fg:`<rect class="metal" x="58" y="410" width="156" height="58"/><rect class="dark" x="150" y="392" width="40" height="22" rx="3"/><rect class="win" x="156" y="396" width="28" height="10" opacity=".8"/>`,
+kitchen:{label:'廚房',
+bg:ROOM+win(190,160,190,140)+`<rect x="450" y="170" width="320" height="100"/>`+range(3,i=>`<path d="M${557+i*107},170v100"/>`)+`<rect x="140" y="384" width="640" height="10"/><rect x="150" y="394" width="620" height="56"/><path d="M240,386h140l-10,6h-120zM330,384v-30h20v6"/><rect x="520" y="400" width="140" height="44"/><ellipse cx="560" cy="383" rx="26" ry="4"/><ellipse cx="640" cy="383" rx="26" ry="4"/><rect x="532" y="346" width="58" height="36" rx="4"/><path d="M590,356h18"/><path d="M600,340q6,-10 0,-20M570,340q6,-10 0,-20"/><rect x="900" y="230" width="150" height="220"/><path d="M900,300h150"/><rect x="908" y="238" width="134" height="56"/><path d="M908,330h134M908,370h134M908,410h134"/><path d="M900,230L850,246V462L900,450Z"/>`+table(60,540,150,620)+`<path d="M180,532l16,6l-6,14l-16,-6z"/><ellipse cx="190" cy="632" rx="56" ry="9"/>`,
+fg:'',
 figs:[
- {x:110,y:468,s:.85,pose:'stand',face:'smile',v:[4,7,1,1]},
- {id:'c1',x:248,y:468,s:.85,f:1,pose:'pay',face:'smile',props:['item'],v:[2,2,0,0]},
- {id:'c2',x:472,y:512,f:1,pose:'door',face:'smile',v:[0,5,3,2]},
- {id:'c10',x:310,y:566,pose:'lift',face:'wow',props:['wallet'],v:[3,0,2,1]},
- {id:'c5',x:120,y:586,pose:'run',face:'laugh',v:[1,8,4,3]},
- {x:632,y:546,pose:'cane',face:'smile',props:['cane'],old:1,v:[1,6,1,0]},
- {id:'c3',x:712,y:546,f:1,pose:'offer',face:'smile',props:['bag'],v:[5,3,0,0]},
- {id:'c9',x:560,y:588,pose:'bow',face:'worry',v:[4,4,2,1]},
- {x:616,y:588,f:1,pose:'stand',face:'wow',v:[2,1,1,2]},
- {id:'c4',x:474,y:648,s:1.05,pose:'phone',face:'down',props:['phone','bag'],v:[0,1,2,0]},
- {id:'c6',x:858,y:578,pose:'map',face:'worry',v:[3,7,3,2]},
- {id:'c8',x:952,y:520,pose:'share',face:'laugh',props:['snack'],v:[2,2,1,0]},
- {x:1012,y:520,f:1,pose:'sit',face:'smile',v:[0,3,4,1]},
- {id:'c7',x:1088,y:592,pose:'leash',face:'smile',v:[1,0,0,3]}
+ {id:'hk1',x:320,y:476,s:1.05,pose:'wash',face:'smile'},
+ {id:'hk3',x:500,y:484,pose:'reachup',face:'wow'},
+ {x:690,y:474,f:1,pose:'stir',face:'smile',props:['pan']},
+ {id:'hk5',x:810,y:566,f:1,pose:'talk',face:'laugh'},
+ {id:'hk2',x:960,y:520,f:1,pose:'reach',face:'smile',props:['snack']},
+ {id:'hk4',x:270,y:620,pose:'drop',face:'wow'}
+]},
+bath:{label:'浴室',
+bg:ROOM+range(4,i=>`<path d="M110,${250+i*50}H1090"/>`)+range(16,i=>`<path d="M${170+i*60},230V450"/>`)+`<rect x="130" y="230" width="72" height="210" rx="4"/><path d="M146,260l20,-20M146,290l36,-36"/>`+door(280,230,90,220,30)+`<rect x="460" y="200" width="80" height="110" rx="6"/><rect x="620" y="200" width="80" height="110" rx="6"/><path d="M1060,60V150q0,20 -24,26"/><path d="M1012,170h46l-6,12h-34z"/><path d="M1016,190l-8,20M1032,190l-2,22M1048,190l6,20"/><path d="M860,200h100"/><rect x="870" y="200" width="22" height="60"/>`,
+fg:'',
+figs:[
+ {id:'hw3',x:250,y:486,f:1,pose:'sill',face:'smile'},
+ {id:'hw2',x:328,y:462,pose:'urgent',face:'upset'},
+ {id:'hw1',x:500,y:442,pose:'brush',face:'flat',props:['tbrush']},
+ {id:'hw4',x:660,y:442,pose:'wash',face:'calm'},
+ `<rect x="430" y="400" width="300" height="12" rx="4"/><path d="M470,404q30,14 60,0M630,404q30,14 60,0"/><rect x="440" y="412" width="280" height="38"/><path d="M500,400v-16h10M660,400v-16h10"/>`,
+ {id:'hw5',x:960,y:446,pose:'cry',face:'shut'},
+ `<path d="M800,400h280v30q0,30 -30,30h-220q-30,0 -30,-30z"/><path d="M790,400h300"/>`
+]},
+dining:{label:'餐桌',
+bg:ROOM+win(170,110,200,150)+`<rect x="830" y="240" width="190" height="210"/><path d="M830,320h190M925,240v80"/>`+range(4,i=>`<circle cx="${860+i*42}" cy="300" r="14"/>`)+`<path d="M600,40V170"/><path d="M560,200l40,-30l40,30z"/>`+range(4,i=>`<rect x="${365+i*130}" y="380" width="50" height="70" rx="6"/>`),
+fg:'',
+figs:[
+ {id:'hd1',x:390,y:478,pose:'push',face:'upset'},
+ {id:'hd3',x:520,y:478,pose:'sit',face:'calm'},
+ {id:'hd5',x:650,y:478,pose:'eat',face:'down'},
+ {id:'hd4',x:780,y:478,pose:'thank',face:'smile'},
+ `<rect x="300" y="446" width="600" height="14" rx="4"/><path d="M300,460h600v30h-600z"/><rect x="320" y="490" width="10" height="80"/><rect x="870" y="490" width="10" height="80"/>`+range(4,i=>`<ellipse cx="${400+i*130}" cy="444" rx="22" ry="5"/>`)+`<ellipse cx="600" cy="440" rx="40" ry="8"/>`,
+ {id:'h5',x:970,y:560,f:1,pose:'serve',face:'smile',props:['bowl']},
+ {id:'hd2',x:170,y:612,pose:'run',face:'laugh'},
+ {id:'h6',x:1080,y:630,pose:'sweep',face:'smile',props:['broom']}
+]},
+
+classroom:{label:'教室內',
+bg:ROOM+`<rect x="360" y="80" width="480" height="150"/><rect x="370" y="90" width="460" height="130"/><text class="lbl" x="600" y="162" text-anchor="middle">今天的目標：好好聽、好好說</text><rect x="140" y="110" width="150" height="110"/><rect x="152" y="122" width="56" height="40"/><rect x="220" y="130" width="58" height="50"/><rect x="160" y="172" width="50" height="38"/><circle cx="980" cy="110" r="30"/><path d="M980,110v-18M980,110h14"/>`,
+fg:'',
+figs:[
+ {id:'sc5',x:250,y:476,pose:'paper',face:'worry',props:['paper']},
+ {x:960,y:476,f:1,pose:'point',face:'smile'},
+ {id:'s1',x:420,y:484,pose:'raise',face:'laugh'},
+ {id:'sc4',x:560,y:484,f:1,pose:'turn',face:'laugh'},
+ {id:'sc2',x:700,y:484,pose:'side',face:'flat'},
+ {x:830,y:484,pose:'sit',face:'smile'},
+ range(4,i=>desk(370+i*140,452,100,510)),
+ {id:'sc1',x:380,y:604,pose:'nap',face:'shut'},
+ {id:'sc3',x:560,y:604,pose:'borrow',face:'smile'},
+ {x:720,y:604,f:1,pose:'sit',face:'smile'},
+ range(3,i=>`<rect x="${320+i*170}" y="572" width="110" height="10" rx="2"/><rect x="${330+i*170}" y="582" width="6" height="60"/><rect x="${414+i*170}" y="582" width="6" height="60"/>`)
+]},
+field:{label:'戶外操場',
+bg:out+`<rect x="760" y="170" width="420" height="282"/><rect x="750" y="160" width="440" height="14"/>`+range(4,i=>win(790+i*100,200,64,70)+win(790+i*100,320,64,70))+`<path d="M-20,640Q600,520 1220,640M-20,600Q600,500 1220,600"/>`+tree(300,196,112)+`<rect x="716" y="430" width="6" height="190"/><path d="M706,430l26,-16v40z"/><path d="M744,420q10,14 0,28M754,412q16,22 0,44"/>`+bench(502,500,136)+`<path d="M352,604V548H420V604"/><path d="M360,560h52M360,576h52M360,592h52M374,548v56M392,548v56M406,548v56"/>`,
+fg:`<path d="M268,474Q282,380 276,286L326,286Q320,380 336,474Z"/><circle cx="420" cy="602" r="10"/>`,
+figs:[
+ {id:'s12',x:186,y:500,pose:'read',face:'calm',props:['book']},
+ {id:'s4',x:328,y:474,pose:'peek',face:'worry'},
+ {id:'s11',x:566,y:520,pose:'cry',face:'cry'},
+ {id:'s3',x:62,y:640,pose:'watch',face:'flat'},
+ {id:'s2',x:452,y:608,f:1,pose:'kick',face:'laugh'},
+ {id:'s10',x:672,y:614,pose:'ears',face:'upset'},
+ {x:840,y:630,pose:'hurt',face:'cry'},
+ {id:'s9',x:960,y:628,f:1,pose:'point',face:'laugh'}
+]},
+play:{label:'遊戲器材區',
+bg:out+tree(1080,240,90)+`<path d="M1070,452V330h20v122"/>`+range(10,i=>`<path d="M${40+i*60},420v32M${40+i*60},430h60"/>`)+`<path d="M300,300V560M340,300V560"/>`+range(9,i=>`<path d="M300,${330+i*26}h40"/>`)+`<rect x="296" y="292" width="110" height="12"/><path d="M296,292v-30h110v30"/><path d="M406,300C480,320 520,520 630,536L636,556C510,545 470,340 406,318Z"/><path d="M700,560L740,250L780,560M900,560L940,250L980,560M730,250H950"/><path d="M776,252V418M804,252V418M896,252V444M924,252V444"/><rect x="764" y="466" width="52" height="7"/><rect x="884" y="444" width="52" height="7"/><path d="M1010,560V290M1170,560V290M1010,290H1170M1010,300H1170"/>`+range(7,i=>`<path d="M${1030+i*20},290v10"/>`)+`<rect x="60" y="590" width="260" height="60" rx="4"/>`,
+fg:`<path d="M244,628h36v-18h-6v6h-6v-6h-6v6h-6v-6h-6v6h-6z"/>`,
+figs:[
+ {id:'sp1',x:352,y:294,s:.9,pose:'crys',face:'worry'},
+ {id:'s8',x:180,y:572,pose:'hips',face:'upset'},
+ {id:'s7',x:252,y:566,pose:'run',face:'smile'},
+ {id:'sp2',x:790,y:494,pose:'swing',face:'laugh'},
+ {id:'sp3',x:1090,y:392,pose:'hang',face:'upset'},
+ {id:'sp5',x:150,y:630,pose:'dig',face:'calm'},
+ {id:'sp4',x:600,y:626,pose:'hurt',face:'cry'}
+]},
+library:{label:'圖書館內',
+bg:ROOM+shelf(130,90,280,360,4)+shelf(470,90,260,360,4)+`<rect x="820" y="90" width="230" height="56"/><text class="lbl" x="935" y="126" text-anchor="middle">請保持安靜</text>`+win(860,180,160,110),
+fg:'',
+figs:[
+ {id:'sl3',x:300,y:476,pose:'shove',face:'flat',props:['book']},
+ {id:'sl2',x:600,y:476,pose:'reachup',face:'up'},
+ {x:990,y:452,f:1,pose:'shh',face:'flat'},
+ `<rect x="850" y="400" width="250" height="14"/><rect x="860" y="414" width="230" height="40"/><rect x="900" y="360" width="56" height="40"/>`,
+ {id:'sl4',x:470,y:566,pose:'readtog',face:'smile',props:['book']},
+ {x:546,y:566,f:1,pose:'readtog',face:'smile'},
+ {id:'sl1',x:720,y:566,pose:'shout',face:'laugh'},
+ table(360,540,460,640),
+ {id:'s6',x:160,y:614,pose:'drop',face:'wow'},
+ `<rect x="122" y="620" width="18" height="12" transform="rotate(-18 131 626)"/><rect x="176" y="626" width="20" height="10" transform="rotate(12 186 631)"/><rect x="150" y="634" width="16" height="10"/>`,
+ {id:'s5',x:240,y:628,f:1,pose:'crouch',face:'smile'}
+]},
+
+park:{label:'公園',
+bg:out+`<path d="M0,560Q400,480 700,520T1200,500V540Q900,560 700,560T0,600Z"/><path d="M150,520Q160,400 156,280L196,280Q192,400 204,520Z"/><path d="M190,336Q250,326 310,330L310,342Q250,340 192,352Z"/>`+tree(176,200,106)+tree(1080,230,80)+`<path d="M1070,460V330h20v130"/><path d="M420,560V380M404,380h32l-6,-20h-20z"/>`+bench(500,500,170)+`<path d="M826,596h30l-4,40h-22z"/><path d="M450,500q-30,40 -16,100"/><ellipse cx="450" cy="480" rx="18" ry="22"/>`,
+fg:`<g transform="translate(1110,616)"><ellipse cx="0" cy="-12" rx="16" ry="9"/><circle cx="15" cy="-20" r="8"/><path d="M19,-27l4,-6l2,8z"/><path d="M-10,-5v6M-4,-5v6M6,-5v6M12,-5v6M-16,-14q-8,-6 -6,-12"/></g><path d="M1082,572q14,0 16,22"/>`,
+figs:[
+ {id:'h7',x:262,y:350,s:.8,pose:'branch',face:'smile'},
+ {id:'c8',x:544,y:520,pose:'share',face:'laugh',props:['snack']},
+ {x:614,y:520,f:1,pose:'sit',face:'smile'},
+ {id:'c6',x:740,y:500,s:.9,pose:'map',face:'worry'},
+ {id:'c5',x:330,y:610,pose:'run',face:'laugh'},
+ {id:'pk1',x:770,y:630,pose:'crouch',face:'smile',props:['trash']},
+ {id:'pk2',x:910,y:560,pose:'stop',face:'worry'},
+ {x:984,y:560,f:1,pose:'offer',face:'smile',props:['snack']},
+ {id:'c7',x:1060,y:620,pose:'leash',face:'smile'}
+]},
+store:{label:'便利商店',
+bg:ROOM+`<rect x="700" y="130" width="380" height="320"/>`+range(4,i=>`<rect x="${708+i*93}" y="140" width="85" height="300"/>`+range(4,j=>`<path d="M${708+i*93},${210+j*60}h85"/>`+range(5,k=>`<rect x="${714+i*93+k*15}" y="${186+j*60}" width="10" height="24" rx="3"/>`)))+`<rect x="460" y="190" width="140" height="260"/><path d="M530,190v260"/><text class="lbl" x="530" y="176" text-anchor="middle">歡迎光臨</text><rect x="200" y="320" width="220" height="130"/><path d="M200,365h220M200,410h220"/>`+books(200,365,220)+books(200,410,220),
+fg:'',
+figs:[
+ {x:150,y:472,pose:'stand',face:'smile'},
+ `<rect x="40" y="410" width="270" height="70"/><rect x="40" y="400" width="270" height="12"/><rect x="200" y="368" width="54" height="32"/>`,
+ {id:'c1',x:360,y:524,f:1,pose:'pay',face:'smile',props:['item']},
+ {id:'st3',x:450,y:548,pose:'count',face:'worry',props:['coins']},
+ {id:'c2',x:640,y:476,f:1,pose:'door',face:'smile'},
+ {id:'c10',x:780,y:566,pose:'lift',face:'wow',props:['wallet']},
+ {id:'st2',x:580,y:620,pose:'eat2',face:'laugh',props:['snack']},
+ {id:'st1',x:900,y:626,pose:'tantrum',face:'cry'},
+ {x:1000,y:610,f:1,pose:'hips',face:'flat'}
+]},
+station:{label:'車站',
+bg:ROOM+`<rect x="400" y="70" width="400" height="120"/><text class="lbl" x="600" y="100" text-anchor="middle">車次　時間　月台</text><path d="M420,112h360M420,144h360M420,176h360"/><text class="lbl" x="600" y="136" text-anchor="middle">123　10:30　2</text><text class="lbl" x="600" y="168" text-anchor="middle">651　10:45　1</text><circle cx="920" cy="100" r="30"/><path d="M920,100v-18M920,100h14"/><rect x="150" y="250" width="200" height="40"/><text class="lbl" x="250" y="277" text-anchor="middle">剪票口</text><rect x="830" y="230" width="250" height="170"/><path d="M840,380V300q0,-40 60,-50H1080M840,330H1080M900,280h40v30h-40zM960,280h40v30h-40zM1020,280h40v30h-40z"/><path d="M760,520H1200" stroke-dasharray="14 10"/>`+bench(440,560,220),
+fg:range(4,i=>`<rect x="${100+i*110}" y="400" width="26" height="72" rx="4"/><path d="M${126+i*110},430h22"/>`),
+figs:[
+ {x:380,y:478,pose:'stand',face:'smile'},
+ {id:'tr2',x:200,y:480,pose:'drop',face:'wow'},
+ {id:'tr1',x:650,y:486,pose:'watch',face:'up'},
+ {x:470,y:604,pose:'cane',face:'smile',props:['cane']},
+ {id:'c3',x:560,y:604,f:1,pose:'offer',face:'smile',props:['bag']},
+ {id:'c9',x:240,y:626,pose:'bow',face:'worry'},
+ {x:300,y:626,f:1,pose:'stand',face:'wow',props:['case']},
+ {id:'tr4',x:760,y:612,pose:'crys',face:'cry'},
+ {id:'c4',x:900,y:580,pose:'phone',face:'down',props:['phone','bag']},
+ {id:'tr3',x:1050,y:548,pose:'stand',face:'calm',props:['bag']},
+ {x:1130,y:548,pose:'stand',face:'smile',props:['case']}
 ]}
 };
 
@@ -491,15 +617,69 @@ c9:{n:'撞到人鞠躬道歉的人',t:'人・彎下的身體',p:'彎下身體鞠
 c10:{n:'撿到錢包高高舉起的人',t:'人・握著的手（做選擇）',p:'手裡握著撿到的東西，代表正在做選擇。你選了撿到錢包的人：也許你在想「怎麼做才對」。誠實不只是不說謊，也是想到失主著急的心情。',q:'「掉了錢包的人，現在可能有什麼感覺？」',sk:'誠實與換位思考',d:['不打開、不拿裡面的東西','交給店員、警察或老師','說出在哪裡撿到的'],s:['我在門口撿到這個錢包。','請幫忙交給失主，謝謝。'],c:['失物招領站','25 分鐘','模擬失物（錢包、水壺、鑰匙）、交付對象圖卡',['社會性故事：掉了東西的人有多著急','討論撿到東西可以交給誰','演練交出失物並說明撿到的地點','角色互換：體驗找回東西的心情']],g:'寫下一次你誠實面對的經驗，大事小事都可以。'}
 };
 
+Object.assign(D,{
+hl1:{n:'窩在沙發上玩平板的人',t:'人・低頭的視線（沉浸）',p:'低頭盯著螢幕，好像整個人都進到平板裡。你選了這個人：也許平板讓你覺得放鬆、好玩，要停下來很難。學會在時間到時「切換」，是可以練習的本事。',q:'「平板時間到了，你心裡會有什麼感覺？」',sk:'活動轉換',d:['開始前先約好時間和下一件事','聽到計時器響，先存檔或看完這一段','關掉並說出下一件要做的事'],s:['再五分鐘我就關掉。','時間到了，我要去洗澡了。'],c:['先後板轉換練習','25 分鐘','先後板（先＿＿，再＿＿）、視覺計時器、活動圖卡',['用先後板排出「先玩平板 10 分鐘，再收玩具」','計時器剩 2 分鐘時給預告','時間到時練習說句型並關機','做到就在先後板上蓋章，累積換獎勵']],g:'回家用先後板和視覺計時器，記錄三天平板時間的轉換情形。'},
+hl2:{n:'門鈴響時躲到沙發後面的人',t:'屋・家具後方（尋找掩護）',p:'家具可以擋住別人的視線，躲在沙發後面像是給自己找個掩護。你選了這個人：也許看到不熟的客人時你會緊張，不知道要說什麼。先學一個簡單的招呼就好。',q:'「有客人來的時候，你最擔心什麼？」',sk:'面對客人打招呼',d:['先站在家人旁邊','看客人一下，點頭或揮手','說「你好」，之後可以坐在旁邊或回房間'],s:['阿姨好、叔叔好。','我先去房間寫功課，等一下見。'],c:['客人來了','25 分鐘','門鈴音效、人物卡（親戚、鄰居、送貨員）、招呼步驟卡',['播放門鈴，討論誰可能來了','老師示範：站在家人旁、點頭、說你好','學生抽人物卡輪流演練，可以先只做「點頭」','討論送貨員等陌生人：由大人開門，自己不開']],g:'家裡有客人來時，練習一次站在家人旁邊打招呼，請家長記錄。'},
+hb1:{n:'躺在床上不想起床的人',t:'人・躺下的身體（能量低）',p:'躺著的身體，在畫裡常代表能量比較低，或想躲開某件事。你選了賴床的人：也許早上要做的事讓你覺得好累、好煩。把早上的事一步一步排好，起床就容易一點。',q:'「早上醒來時，你第一個想到的是什麼？」',sk:'早晨例行程序',d:['鬧鐘響了，先坐起來伸懶腰','看著早晨流程圖，一次做一件','全部完成，給自己打勾'],s:['我起來了！','我需要再 3 分鐘，3 分鐘後我就起床。'],c:['我的早晨流程圖','30 分鐘','早晨步驟圖卡（起床、上廁所、刷牙、換衣服、吃早餐、背書包）、魔鬼氈板',['學生排出自己的早晨步驟順序','討論每一步大約要幾分鐘','演練「鬧鐘響、坐起來、看流程圖」','做成流程板，帶回家貼在床邊']],g:'使用早晨流程圖一週，每天記錄幾點出門。'},
+hb2:{n:'整理書包的人',t:'屋・房間（自己的天地）',p:'房間是屬於自己的天地，能把它整理好，代表願意照顧自己的生活。你選了整理書包的人：也許你喜歡做好準備，不想到了學校才發現忘了東西。',q:'「你最常忘記帶什麼？忘記時怎麼辦？」',sk:'自我管理、事前準備',d:['看聯絡簿，確認明天的課表','照檢核表一樣一樣放進書包','最後再檢查一次，打勾'],s:['可以幫我看看明天要帶什麼嗎？','我都準備好了！'],c:['書包檢核表','25 分鐘','課表、物品圖卡、檢核表',['依課表找出明天要帶的物品圖卡','做成自己的檢核表','實際整理書包並打勾','討論忘記帶東西時可以怎麼求助']],g:'每天睡前用檢核表整理書包，連續五天請家長簽名。'},
+hb3:{n:'站在房門口敲門的人',t:'屋・門（界線與隱私）',p:'門把房間和外面分開，也保護每個人的隱私。你選了敲門的人：也許你很懂得尊重別人的空間，也希望別人進你房間前先敲門。',q:'「有人沒敲門就進你的房間，你會有什麼感覺？」',sk:'尊重隱私、敲門等待',d:['門關著時，先敲三下','等裡面的人回答「請進」','對方說「等一下」，就在外面等'],s:['叩叩叩，我可以進來嗎？','好，我在外面等你。'],c:['敲門小劇場','20 分鐘','教室門、情境卡（房間、廁所、辦公室）',['討論哪些地方要先敲門','老師示範敲門、等待、進門的步驟','學生輪流演練，另一人扮演門內的人','練習聽到「不行」時的回應']],g:'一週內進家人房間前都先敲門，請家人記錄。'},
+hb4:{n:'抱著玩偶坐在地上的人',t:'人・環抱的手臂（尋求安慰）',p:'手臂把東西抱在懷裡，常代表想要安心、想被安慰。你選了抱著玩偶的人：也許有些時候你會害怕或不安，需要一點東西陪著。這很自然，也可以學會更多讓自己安心的方法。',q:'「什麼時候你會想抱著喜歡的東西？抱著時感覺怎麼樣？」',sk:'自我安撫',d:['發現自己害怕或不安','用安心方法：抱玩偶、深呼吸、聽喜歡的音樂','需要時告訴家人「我有點怕」'],s:['我有點怕，可以陪我一下嗎？','我抱著小熊就比較好了。'],c:['安心百寶箱','30 分鐘','紙盒、安心小物（小玩偶、照片、抒壓球）、呼吸練習卡',['討論讓自己安心的東西和方法','製作個人安心百寶箱','練習「聞花香、吹蠟燭」呼吸法','情境演練：打雷、一個人在家、睡不著']],g:'把安心百寶箱放在床邊，記錄使用的時間和方法。'},
+hk1:{n:'在水槽邊幫忙洗菜的人',t:'人・動手的雙手（參與）',p:'願意動手做事的雙手，代表積極參與。你選了洗菜的人：也許你喜歡和家人一起做事，覺得自己被需要。一起做事時，聽懂指令很重要。',q:'「和家人一起做事，你最喜歡哪個部分？」',sk:'聽從指令、合作完成任務',d:['聽清楚指令，不懂就再問一次','照步驟做，一次一件','做完回報「我洗好了」'],s:['你可以再說一次嗎？','我洗好了，下一步要做什麼？'],c:['小廚師聽指令','30 分鐘','食材模型或真的蔬菜、指令卡（一步、兩步、三步）',['從一步指令開始：「把番茄拿過來」','逐步增加為兩步、三步指令','練習聽不懂時說「請再說一次」','完成簡單料理（如沙拉），分享成果']],g:'回家幫忙準備一道菜，請家長給兩步以上的指令。'},
+hk2:{n:'打開冰箱拿點心的人',t:'人・伸出的手（立刻想要）',p:'伸出去的手代表想要、想拿。打開冰箱拿點心的人，可能肚子餓，或一想到就忍不住。想要是正常的，學會先問、再等一下，大家會更放心。',q:'「如果現在很想吃，但還沒到吃飯時間，你會怎麼做？」',sk:'延宕滿足、先詢問',d:['想要時先停一下','問大人「我可以吃嗎？」','大人說等一下，就做別的事等待'],s:['我可以吃一個點心嗎？','好，我吃完飯再吃。'],c:['等待換更多','25 分鐘','小點心或貼紙、計時器、等待活動卡',['說明：現在拿 1 個，或等 5 分鐘拿 2 個','等待時用活動卡轉移注意力','逐次延長等待時間','討論等待成功的方法']],g:'回家練習先問再拿，一週記錄三次。'},
+hk3:{n:'伸手想碰熱鍋的人',t:'人・伸向危險的手（好奇）',p:'手伸向熱鍋，代表好奇心很強，想摸摸看、試試看。你選了這個人：也許你對很多東西都很好奇。好奇很好，只是要先分辨哪些東西會讓人受傷。',q:'「廚房裡有哪些東西可能讓人受傷？」',sk:'危險辨識與安全規則',d:['看到火、熱鍋、刀子，先把手收回來','問大人「這個可以碰嗎？」','需要時請大人幫忙'],s:['這個很燙嗎？','可以請你幫我拿嗎？'],c:['廚房安全偵探','25 分鐘','廚房照片、紅綠圓點貼紙、安全規則卡',['在廚房照片上找危險的地方，貼紅點','討論每個危險的安全做法','情境演練：想拿熱湯、想用刀','製作家庭廚房安全海報']],g:'和家人一起檢查家裡廚房，找出三個要小心的地方。'},
+hk4:{n:'打翻牛奶的人',t:'人・停在半空的雙手（突發錯誤）',p:'突然打翻東西，雙手停在半空中，像是嚇了一跳。你選了這個人：也許你擔心做錯事被罵。每個人都會不小心，重要的是接下來怎麼做。',q:'「打翻東西時，你第一個念頭是什麼？」',sk:'面對錯誤、承認並收拾',d:['先深呼吸，告訴自己「沒關係，我來處理」','告訴大人發生什麼事','拿抹布收拾乾淨'],s:['對不起，我不小心打翻了。','可以幫我拿抹布嗎？'],c:['不小心怎麼辦','25 分鐘','塑膠杯、水、抹布、情境卡',['討論「不小心」和「故意」的差別','老師示範打翻後的三步驟','學生實際練習用抹布收拾','角色扮演家人生氣時的回應']],g:'下次不小心做錯事時，用三步驟處理並記錄下來。'},
+hk5:{n:'在忙碌的大人旁邊一直說話的人',t:'人・張開的嘴（想被聽見）',p:'嘴巴一直說，代表很想被聽見、被注意。你選了這個人：也許你有好多事想分享，等不及要說。找對時機開口，對方才能好好聽你說。',q:'「大人正在忙的時候，你怎麼知道可以開口了？」',sk:'打斷的時機',d:['看看對方是不是正在忙','說「打擾一下」，然後等待','對方看著你、回答你，再開始說'],s:['打擾一下，我可以跟你說一件事嗎？','好，我等你煮完再說。'],c:['等一下再說','20 分鐘','忙碌情境圖卡（講電話、煮飯、開車）、等待手勢卡',['看圖判斷對方是否在忙','練習「說打擾一下、等待、再開口」','分辨緊急狀況（受傷、危險）可以立刻說','演練被說「等一下」時的回應']],g:'一週練習三次用「打擾一下」開口，請家人記錄。'},
+hw1:{n:'對著鏡子刷牙的人',t:'人・嘴巴（照顧自己）',p:'嘴巴不只用來說話，也代表照顧自己的身體。你選了刷牙的人：也許你喜歡把自己打理乾淨，或正在學習自己完成生活的事。',q:'「刷牙時，哪一個步驟最難？」',sk:'個人衛生、自理程序',d:['擠一點點牙膏','照順序刷：外面、裡面、咬合面','漱口，把牙刷洗乾淨放回去'],s:['我刷好了，可以幫我檢查嗎？','牙膏用完了，可以幫我買嗎？'],c:['刷牙小達人','25 分鐘','牙齒模型、大牙刷、刷牙步驟圖、兩分鐘沙漏',['看刷牙步驟圖，學生排順序','用牙齒模型示範與練習','跟著兩分鐘沙漏或歌曲刷牙','互相檢查、給予回饋']],g:'早晚刷牙時跟著步驟圖做，連續一週打勾。'},
+hw2:{n:'在浴室門口急著等的人',t:'屋・門（等待的關口）',p:'站在門口急著等，表示心裡很急，又進不去。你選了這個人：也許你常覺得等待很難熬，尤其是很急的時候。說出你的需要，大家就能一起想辦法。',q:'「很急又要等的時候，你可以怎麼說？」',sk:'輪流使用、說出急迫的需要',d:['先敲門','說出你的需要，以及有多急','對方回應後，在門外等待'],s:['我很急，你還要多久？','我可以先用嗎？很急！'],c:['家庭輪流表','20 分鐘','家庭作息時間軸、輪流順序卡',['討論家裡早上誰先用浴室','排出家庭浴室輪流表','練習表達「很急」的句型','討論等待時可以做的事']],g:'和家人一起做浴室輪流表，試用一週。'},
+hw3:{n:'照著鏡子看自己的人',t:'人・鏡中的自己（自我概念）',p:'看著鏡子，就是在看自己。屋樹人測驗裡，畫出來的人常反映我們怎麼看待自己。你選了照鏡子的人：也許你正在想「我是怎樣的人」。每個人都有值得欣賞的地方。',q:'「看著鏡子裡的自己，你會說什麼？」',sk:'正向自我對話',d:['看著鏡子，說出一個自己的優點','遇到挫折時，換一句鼓勵自己的話','聽到別人稱讚，說「謝謝」'],s:['我可以的！','我今天有努力。'],c:['鏡子裡的優點','30 分鐘','小鏡子、優點卡、便利貼',['每人說出一個自己的優點','同學互相寫優點便利貼貼給對方','把「我不會」改寫成「我正在學」','練習接受稱讚，說「謝謝」']],g:'每天早上照鏡子說一句鼓勵自己的話，持續一週。'},
+hw4:{n:'在洗手台洗手的人',t:'人・雙手（保護自己與他人）',p:'雙手做很多事，也會帶著細菌。你選了洗手的人：也許你很注意乾淨，或想照顧好自己和身邊的人。',q:'「什麼時候一定要洗手？」',sk:'衛生習慣',d:['打開水、抹肥皂','照「內、外、夾、弓、大、立、腕」搓洗','沖乾淨、擦乾'],s:['我先去洗手。','肥皂沒有了，可以補一下嗎？'],c:['濕、搓、沖、捧、擦','25 分鐘','洗手步驟圖、肥皂、亮粉',['手上沾亮粉，看看細菌怎麼傳遞','照步驟圖練習洗手','檢查有沒有洗乾淨','討論飯前、上完廁所、回家後要洗手']],g:'飯前和上完廁所都洗手，記錄一週次數。'},
+hw5:{n:'在浴缸裡閉緊眼睛怕水的人',t:'人・閉緊的眼睛（感官害怕）',p:'緊緊閉上眼睛，像是想把害怕的東西擋在外面。你選了怕水的人：也許水打在臉上、耳朵進水的感覺讓你很不舒服。這是身體的感覺，可以慢慢適應，也可以說出來請大人調整。',q:'「洗澡時，什麼感覺讓你最不舒服？」',sk:'表達害怕、感官適應',d:['說出哪裡不舒服','請大人一起調整：用毛巾擋眼睛、水小一點','一小步一小步練習'],s:['水太大了，可以小一點嗎？','我可以用毛巾擋住眼睛嗎？'],c:['洗澡不害怕','25 分鐘','洗頭帽或毛巾、洗澡步驟圖、娃娃與小盆水',['用娃娃示範洗澡步驟','討論可以讓自己舒服的工具','練習說出需要調整的句型','設定小步驟目標（先讓水碰到手，再到頭髮）']],g:'和家人一起試用一個讓洗澡更舒服的方法，記錄感覺。'},
+hd1:{n:'把青菜推開的人',t:'人・推開的手（拒絕）',p:'把東西推開的手，代表拒絕、不想要。你選了這個人：也許有些食物的味道或口感讓你很不舒服。可以不喜歡，也可以學著有禮貌地說，或試一小口。',q:'「哪些食物你不喜歡？是味道、口感還是樣子？」',sk:'有禮貌地拒絕、嘗試新事物',d:['不推、不丟，用說的','說出不喜歡的原因','願意的話，試一小口'],s:['我不太喜歡這個，可以少一點嗎？','我試一小口看看。'],c:['一小口挑戰','30 分鐘','食物圖卡、喜好量表、少量試吃食物',['用量表說出對食物的感覺','練習有禮貌拒絕的句型','用「看、聞、碰、舔、咬」的小步驟試吃','記錄挑戰成果，給予鼓勵']],g:'一週挑戰一次「試一小口」，記錄食物和感覺。'},
+hd2:{n:'吃到一半離開座位跑來跑去的人',t:'人・停不下來的腳（能量）',p:'停不下來的腳，代表身體裡有很多能量，坐不住。你選了這個人：也許要一直坐著吃飯很難。可以學會在需要動的時候先說，再回到座位。',q:'「坐著吃飯時，你的身體有什麼感覺？」',sk:'用餐規矩、自我控制',d:['想動的時候，先在座位上伸展一下','需要離開時，先說「我可以起來一下嗎？」','回到座位，把飯吃完'],s:['我可以起來一下嗎？','我吃飽了，請慢用。'],c:['坐好吃飯計時賽','20 分鐘','計時器、座位提醒卡、伸展動作卡',['討論吃飯時為什麼要坐在座位上','練習在座位上做的伸展動作','用計時器挑戰坐好的時間','練習離開餐桌時說「請慢用」']],g:'晚餐時挑戰坐好十分鐘，逐步延長，請家長記錄。'},
+hd3:{n:'等大家到齊才開動的人',t:'屋・餐桌（家人的聚集）',p:'餐桌是家人聚在一起的地方。你選了等大家到齊的人：也許你很重視家人，懂得尊重長輩。等待也是表達關心的方式。',q:'「全家一起吃飯時，你最喜歡什麼？」',sk:'等待與尊重',d:['坐好，筷子先放下','看看大家是不是都坐好了','聽到「開動」再吃'],s:['吃飯了！大家快來！','大家都到了，開動！'],c:['開動前的小儀式','20 分鐘','餐桌情境圖、家庭成員卡',['討論每個家庭開飯前的習慣','練習叫家人吃飯的句型','演練等大家到齊再開動','分享自己家的餐桌故事']],g:'一週有三天負責叫家人吃飯，並等大家到齊再開動。'},
+hd4:{n:'雙手合十說謝謝的人',t:'屋・煙囪（傳遞溫暖）',p:'煙囪冒出的煙，像是家的溫度往外傳。你選了說謝謝的人：也許你很懂得感謝別人的付出。說出感謝，會讓家裡更溫暖。',q:'「今天你想謝謝家裡的誰？為什麼？」',sk:'表達感謝',d:['想一想誰為你做了什麼','看著對方說謝謝','說出具體的事情'],s:['謝謝你煮這麼好吃的飯。','謝謝你今天載我上學。'],c:['感謝小卡','25 分鐘','卡片紙、筆、感謝句型「謝謝你……，讓我……」',['討論家人每天為我們做的事','用句型寫感謝小卡','練習當面說出感謝','分享家人收到卡片的反應']],g:'把感謝小卡送給家人，帶回家人的回應。'},
+hd5:{n:'低頭安靜吃飯的人',t:'人・低下的頭（不知道怎麼加入）',p:'低著頭安靜吃飯，有時是專心吃，有時是不知道怎麼加入大家的話題。你選了這個人：也許你也想說說話，只是不知道從哪裡開始。',q:'「吃飯時大家都在聊什麼？你想聊什麼？」',sk:'加入對話',d:['先聽大家在聊什麼','問一個跟話題有關的問題','分享一件自己的小事'],s:['你們在說什麼？','我今天在學校也有一件好笑的事。'],c:['話題接力','25 分鐘','話題卡（今天的事、喜歡的食物、週末計畫）、傳話球',['拿到球的人說一句和話題有關的話','下一個人接話：問問題或分享','練習停頓、輪流、不離題','討論怎麼發現大家想換話題']],g:'晚餐時主動分享一件今天的事，記錄家人的回應。'},
+
+sc1:{n:'趴在桌上睡覺的人',t:'人・垂下的頭（疲倦或逃避）',p:'頭垂下來趴在桌上，可能是真的很累，也可能是聽不懂、不想面對。你選了這個人：也許上課時你也有過想放棄的感覺。說出來，老師才能幫你。',q:'「什麼時候你會想趴下來？是累了，還是聽不懂？」',sk:'說出需要、課堂求助',d:['發現自己累了或聽不懂','舉手或拿出求助卡告訴老師','用老師給的方法重新開始'],s:['老師，我聽不懂，可以再說一次嗎？','我有點累，可以起來走一走嗎？'],c:['三色求助卡','25 分鐘','三色卡（綠：我懂、黃：有點不懂、紅：需要幫忙）',['說明三色卡的意思','上課時練習放出對應的卡','老師示範看到黃卡、紅卡時的回應','討論還有哪些方法讓自己恢復精神']],g:'一週內至少使用一次求助卡，記錄老師的回應。'},
+sc2:{n:'偷看隔壁同學作業的人',t:'人・轉向他人的眼睛（不確定）',p:'眼睛一直看別人，可能是不確定自己的答案。你選了這個人：也許遇到不會的題目時，你很怕寫錯。其實不會的時候，有更好的方法。',q:'「遇到不會的題目，你心裡在想什麼？」',sk:'誠實、正確的求助方式',d:['先試著自己想一想','不會就舉手問老師','寫完後檢查，錯了也沒關係'],s:['老師，這題我不會，可以教我嗎？','我先跳過這題，等一下再問。'],c:['不會也沒關係','25 分鐘','題目卡、策略卡（重讀題目、看例題、問老師）',['討論偷看答案時兩個人的感受','練習三種解題求助策略','演練舉手問問題','分享「錯了之後學會」的經驗']],g:'寫作業遇到不會的題目時，使用一個策略並記錄。'},
+sc3:{n:'跟同學借橡皮擦的人',t:'人・伸向同學的手（借與還）',p:'伸向同學的手，代表需要別人的幫忙。你選了借東西的人：也許你常忘記帶東西，或喜歡和別人互相幫忙。好好借、好好還，朋友就會更信任你。',q:'「借了別人的東西，怎麼做對方下次還願意借你？」',sk:'有禮貌地借用與歸還',d:['先問「可以借我嗎？」','用完馬上還，並說謝謝','對方說不行時，再問別人或找老師'],s:['可以借我橡皮擦嗎？','謝謝你，還給你。'],c:['借借還還','20 分鐘','文具、借用紀錄表',['老師示範「問、用、還、謝」四步','兩人一組借用文具練習','練習被拒絕時的回應','討論弄壞別人東西時要怎麼做']],g:'一週內借用東西時都完成四步驟，請同學簽名。'},
+sc4:{n:'上課轉頭跟同學講話的人',t:'人・轉向後方的身體',p:'身體一直轉向別人，代表你很喜歡和同學互動。你選了這個人：也許你有很多話想說，上課時很難忍住。分辨什麼時候可以聊天，你就能兩邊都顧到。',q:'「上課時想跟同學說話，你會怎麼辦？」',sk:'判斷場合、控制說話時機',d:['先想：現在是上課還是下課？','把想說的話記在「等一下說」小本子','下課再找同學說'],s:['我下課再跟你說。','我們下課再聊好嗎？'],c:['什麼時候可以說','25 分鐘','場合卡（上課、下課、考試、小組討論）、說話紅綠燈',['把場合卡分到紅燈（不說）、綠燈（可以說）','練習把想說的話記在「等一下說」本子','模擬上課時同學轉頭找你說話的回應','下課時實際找同學分享']],g:'一週使用「等一下說」本子，記錄忍住的次數。'},
+sc5:{n:'站在台前報告、手在發抖的人',t:'人・發抖的手（被注視的壓力）',p:'站在大家面前，手和聲音都在抖，代表被注視時壓力很大。你選了這個人：也許你也怕上台說話。緊張是正常的，準備好、練習過，就會越來越穩。',q:'「上台時，你最怕發生什麼事？」',sk:'上台表達、緩解緊張',d:['上台前深呼吸三次','看著準備好的提示卡說','說完說「謝謝大家」，給自己一個讚'],s:['大家好，我要報告的是……','我說完了，謝謝大家。'],c:['小小演說家','30 分鐘','提示卡、計時器',['從一句話自我介紹開始','練習「開頭、內容、結尾」三段式','先對一人、再對小組、最後對全班','聽眾練習給具體的稱讚']],g:'在家對家人練習報告一次，請家人給一個稱讚。'},
+sp1:{n:'站在溜滑梯頂端不敢下來的人',t:'人・停在高處的腳（害怕）',p:'爬到最高處卻停住了，代表想挑戰，但害怕突然出現。你選了這個人：也許你也有開始了才發現好可怕的經驗。說出害怕、請人幫忙，一點也不丟臉。',q:'「站在高處時，你的身體有什麼感覺？」',sk:'面對害怕、尋求協助',d:['先蹲下或抓好扶手','說出「我有點怕」','請大人或朋友幫忙，選擇走下來或滑下來'],s:['我有點怕，可以在下面等我嗎？','我想從樓梯走下去。'],c:['害怕溫度計','25 分鐘','害怕程度卡（1 到 5）、勇氣小步驟卡',['用溫度計說出不同活動的害怕程度','討論讓害怕降低的方法','設定小步驟（從矮的溜滑梯開始）','分享成功挑戰的經驗']],g:'在遊戲場挑戰一個小步驟，記錄害怕程度的變化。'},
+sp2:{n:'盪鞦韆盪很久的人',t:'樹・樹枝（向外擺盪）',p:'盪鞦韆像在樹枝間擺盪，自由又開心。你選了這個人：也許你很喜歡飛起來的感覺，不想停下來。好玩的東西大家都想玩，輪流讓大家都開心。',q:'「你正在玩，有人在旁邊等，你會怎麼做？」',sk:'輪流使用公共器材',d:['看看有沒有人在等','和對方約好「再盪十下」','數完就下來，說「換你」'],s:['我再盪十下就換你。','換你了！'],c:['數到十換人','20 分鐘','鞦韆或椅子、數數卡、輪流順序牌',['討論等待的人有什麼感受','練習約定次數和數數','演練說「換你」與「謝謝」','討論對方不換時怎麼辦（找大人）']],g:'下課玩遊戲器材時，練習約定次數並輪流一次。'},
+sp3:{n:'吊在單槓上用力撐住的人',t:'樹・樹枝（努力伸展）',p:'雙手抓住高處用力撐住，代表很想往上、不想放棄。你選了這個人：也許你是不服輸、肯努力的人。撐不住的時候，休息或請人幫忙也是聰明的選擇。',q:'「遇到很難的事，你會繼續試，還是想放棄？」',sk:'堅持與適時求助',d:['設定一個小目標','做不到時說「我再試一次」','試了幾次還不行，請別人教你方法'],s:['我再試一次！','你可以教我怎麼做嗎？'],c:['再試一次','25 分鐘','有難度的小任務（疊杯、拼圖、單槓）、進步紀錄表',['挑戰一個稍難的任務並記錄次數','學習「再試一次」的自我對話','討論什麼時候該換方法或求助','記錄進步，看見努力的成果']],g:'選一件想學會的事，連續練習一週並記錄進步。'},
+sp4:{n:'跌倒擦傷膝蓋的人',t:'人・受傷的腳',p:'腳受傷了，可能痛得想哭，也可能覺得丟臉。你選了這個人：也許你遇過受傷時不知道該找誰。告訴大人哪裡痛，是照顧自己的第一步。',q:'「受傷的時候，你會怎麼告訴別人？」',sk:'表達疼痛與求助',d:['先坐下來，不亂動','看看哪裡受傷','找老師，或請同學幫忙找大人'],s:['我跌倒了，膝蓋好痛。','可以幫我找老師嗎？'],c:['哪裡痛痛','25 分鐘','人體圖、疼痛程度臉譜（0 到 5）、急救箱',['在人體圖上指出受傷的位置','用臉譜說出痛的程度','演練找大人求助的步驟','認識健康中心的位置']],g:'和家人一起認識家裡急救箱的位置和用品。'},
+sp5:{n:'在沙坑一個人堆城堡的人',t:'屋・自己蓋的房子',p:'自己蓋城堡，就像在建造屬於自己的家。你選了這個人：也許你很享受專心做自己的事。一個人玩很好，有時候讓別人加入，城堡會蓋得更大。',q:'「如果有人想一起蓋城堡，你會怎麼做？」',sk:'從自己玩到一起玩',d:['注意到旁邊有人在看','邀請對方：「你要一起蓋嗎？」','分工：你挖洞、我堆牆'],s:['你要一起蓋嗎？','你挖護城河，我來堆城牆。'],c:['一起蓋城堡','30 分鐘','積木或黏土、分工卡',['先各自蓋，再討論怎麼合在一起','練習邀請和分工的句型','合作完成一座城堡','分享合作時開心和困難的地方']],g:'下課邀請一位同學一起玩，記錄玩了什麼。'},
+sl1:{n:'在圖書館大聲說話的人',t:'人・張大的嘴（音量）',p:'張大的嘴，代表很想表達、很有活力。你選了這個人：也許你說話時常常不知道自己太大聲。不同的地方有不同的音量，學會調整，大家都舒服。',q:'「圖書館和操場，說話的聲音有什麼不一樣？」',sk:'依場合調整音量',d:['進門前先想：這裡要用幾級聲音？','用悄悄話（1 級）說話','有人提醒時，馬上降低音量'],s:['（悄悄話）我們小聲一點。','對不起，我太大聲了。'],c:['聲音遙控器','25 分鐘','0 到 4 級音量表、場所照片卡',['用 0 到 4 級不同音量說同一句話','把場所卡配對到適合的音量','老師用手勢當遙控器，學生調整音量','到圖書館實地練習']],g:'一週內到圖書館或安靜場所，練習使用 1 級聲音。'},
+sl2:{n:'在書架前找不到書的人',t:'人・往上看的眼睛（尋找）',p:'抬頭在書架間找來找去，代表心裡有目標，卻找不到路。你選了這個人：也許你常覺得要找的東西藏起來了。問對的人，就能更快找到。',q:'「找不到東西的時候，你會一直找，還是會問人？」',sk:'主動詢問',d:['先自己找一下（大約兩分鐘）','找到館員或老師','說出你要找什麼'],s:['請問恐龍的書放在哪裡？','謝謝你幫我找到。'],c:['圖書館尋寶','30 分鐘','主題尋寶卡、圖書分類標示圖',['認識圖書館的分類標示','抽尋寶卡，先自己找','找不到時練習向館員詢問','分享找到的書']],g:'到學校或社區圖書館，自己詢問並借一本書。'},
+sl3:{n:'把書隨手亂塞的人',t:'屋・有秩序的房子',p:'書架像一間有秩序的房子，每本書都有它的家。你選了隨手亂塞的人：也許你常常急著做下一件事，沒時間整理。物歸原位，下一個人才找得到。',q:'「要找的書被放錯地方，你會有什麼感覺？」',sk:'遵守公共規則、物歸原位',d:['看書背上的編號或標籤','放回原來的位置','不確定時，放到還書車'],s:['這本書要放在哪裡呢？','我把書放到還書車上。'],c:['送書回家','20 分鐘','貼標籤的書、書架、還書車',['認識書背標籤','練習把書送回對應的位置','不確定時使用還書車','討論公共物品的使用規則']],g:'在家把用過的東西放回原位，記錄一週。'},
+sl4:{n:'和同學一起讀同一本書的人',t:'人・靠在一起的肩膀',p:'肩並肩一起看書，代表願意分享、喜歡陪伴。你選了這個人：也許你喜歡和朋友一起做事。一起讀書時，輪流翻頁、等對方看完，就是體貼。',q:'「和朋友一起看書，你最喜歡哪一部分？」',sk:'分享與輪流',d:['把書放在兩人中間','先問「你看完了嗎？」再翻頁','輪流說說喜歡的地方'],s:['你看完了嗎？我要翻頁囉。','我最喜歡這一頁，你呢？'],c:['兩人讀書會','25 分鐘','繪本、輪流翻頁卡',['兩人一組共讀一本繪本','練習先問再翻頁','輪流說出喜歡的一頁和原因','分享一起讀書的感受']],g:'和家人共讀一本書，輪流翻頁和分享。'},
+
+pk1:{n:'撿起地上垃圾的人',t:'樹・根（照顧土地）',p:'照顧土地，就像照顧大樹的根。你選了撿垃圾的人：也許你很在乎環境，看見問題會想動手做。你的一個小動作，讓公園變得更舒服。',q:'「看到地上有垃圾，你會怎麼做？」',sk:'公德心、主動負責',d:['確認是安全的垃圾（沒有尖銳物）','撿起來丟進垃圾桶，並做好分類','洗手'],s:['我把垃圾丟掉。','這個要丟資源回收。'],c:['公園守護員','40 分鐘','手套、夾子、垃圾袋、分類圖卡',['認識垃圾分類','討論哪些垃圾不能直接用手撿','到校園或公園實地撿垃圾','分享看到的變化']],g:'和家人到公園散步時撿三件垃圾並分類。'},
+pk2:{n:'陌生人給糖果時往後退的人',t:'人・後退的腳（保護自己）',p:'往後退的腳，代表察覺不對勁、想保護自己。你選了這個人：也許你遇過不知道該怎麼拒絕的時候。對陌生人說「不」，是保護自己很重要的一步。',q:'「不認識的人給你東西、叫你跟著走，你會怎麼做？」',sk:'拒絕陌生人、自我保護',d:['說「不要，謝謝」，往後退','走到家人身邊或人多的地方','告訴家人或老師發生什麼事'],s:['不要，謝謝！','我要去找我的家人。'],c:['安全大聲說','30 分鐘','情境卡（給糖、問路、說要帶你去找家人）、安全三步卡',['分辨熟人與陌生人','練習大聲說「不要」並後退','演練跑去找大人並說明','討論可以信任的求助對象']],g:'和家人約定一個「安全暗號」，並練習安全三步。'},
+st1:{n:'在貨架前想要東西大哭的人',t:'人・哭泣的臉（想要卻得不到）',p:'坐在地上大哭，代表想要的感覺好強，失望也好大。你選了這個人：也許你也有過很想要卻得不到的時候。這份失望是真的，可以學著用說的，讓自己慢慢平靜。',q:'「很想要卻不能買的時候，你心裡有什麼感覺？」',sk:'面對失望、情緒調節',d:['先深呼吸，抱抱自己','說出「我很想要，我好失望」','一起想別的辦法：存錢、等生日、拍照記下來'],s:['我很想要這個，我好失望。','可以拍照，等我存夠錢再買嗎？'],c:['購物前的約定','30 分鐘','購物清單、約定卡、存錢計畫表',['出門前寫購物清單和約定','討論失望時的冷靜方法','演練「想要但不在清單上」的情境','認識存錢計畫']],g:'和家人出門購物前一起寫約定卡，練習遵守。'},
+st2:{n:'還沒結帳就打開零食吃的人',t:'人・伸向嘴巴的手（立刻滿足）',p:'拿起來就吃，代表想要的感覺很強。你選了這個人：也許你肚子很餓，或不太清楚商店的規則。先結帳再吃，是商店裡很重要的規矩。',q:'「在商店裡，什麼東西是可以拿、還不能吃的？」',sk:'商店規則、等待',d:['拿好商品，先不打開','到櫃台結帳','付完錢，才打開吃'],s:['我先結帳再吃。','對不起，我已經打開了，我會付錢。'],c:['商店規則大挑戰','25 分鐘','商品模型、玩具錢、規則圖卡',['討論商店規則：先付錢、不亂拆、物歸原位','演練從拿商品到結帳的流程','討論不小心打開時怎麼處理','到合作社實地練習']],g:'和家人購物時，練習結帳後才打開商品。'},
+st3:{n:'數著零錢發現不夠的人',t:'人・握著零錢的手（計算與選擇）',p:'低頭數著手裡的零錢，代表正在想辦法。你選了這個人：也許你遇過錢不夠、很尷尬的時候。冷靜下來，就能找到解決方法。',q:'「錢不夠的時候，你會怎麼辦？」',sk:'問題解決',d:['先數清楚帶了多少錢','比較價格，選買得起的','說出「錢不夠，我換一個」'],s:['不好意思，我的錢不夠，我換一個。','請問這個多少錢？'],c:['買得起嗎？','30 分鐘','玩具錢、價格標籤、購物情境卡',['練習數錢與比較價格','情境：錢不夠時有哪些選擇','演練對店員說明','用固定金額實地購買一樣東西']],g:'用家長給的固定金額自己挑選並購買一樣東西。'},
+tr1:{n:'抬頭看時刻表看不懂的人',t:'人・往上看的眼睛（資訊太多）',p:'抬頭看著滿滿的字和數字，代表正在努力理解。你選了這個人：也許太多資訊會讓你頭昏。找出關鍵的字，或問站務人員，就不用一個人煩惱。',q:'「看到很多字和數字時，你怎麼找到需要的資訊？」',sk:'閱讀公共資訊、詢問',d:['先找車次或目的地','再看時間和月台','看不懂就問站務人員'],s:['請問往台中的車在幾號月台？','請問這班車幾點開？'],c:['看懂時刻表','30 分鐘','時刻表影本、車票、標示圖卡',['認識車票上的資訊','在時刻表上找車次、時間、月台','練習詢問站務人員的句型','實地或用影片模擬搭車']],g:'和家人搭車時，自己找出月台和時間。'},
+tr2:{n:'被進站閘門擋住的人',t:'屋・關上的門（突然受阻）',p:'閘門突然關上，像是被擋在門外。你選了這個人：也許你遇過事情突然不照計畫走，讓你很慌張。先停下來、找人幫忙，問題就能解決。',q:'「事情突然不順利的時候，你會怎麼做？」',sk:'面對突發狀況、冷靜求助',d:['停下來，讓後面的人先過','檢查票卡，再試一次','還是不行，找站務人員'],s:['不好意思，請你先過。','我的卡過不去，可以幫我看看嗎？'],c:['計畫改變了','25 分鐘','情境卡（閘門故障、列車誤點、月台更換）、冷靜步驟卡',['討論計畫改變時的感受','練習「停、想、問」冷靜步驟','演練被閘門擋住、列車誤點的情境','分享自己遇過的意外狀況']],g:'記錄一次計畫改變時，你怎麼冷靜處理。'},
+tr3:{n:'站在黃線後排隊等車的人',t:'人・站穩的腳（遵守規則）',p:'雙腳穩穩站在線後，代表懂得遵守規則、保護自己。你選了這個人：也許你喜歡有秩序、知道接下來會怎樣。這份穩定，讓大家都安全。',q:'「為什麼要站在黃線後面？為什麼要先下後上？」',sk:'搭乘禮儀與安全',d:['站在黃線後排隊','車門打開時，先讓車上的人下來','依序上車，不推擠'],s:['請先下車。','不好意思，借過。'],c:['先下後上','25 分鐘','地上貼黃線、椅子排成車廂、角色牌',['說明黃線的安全意義','演練排隊、等待、先下後上','角色扮演擁擠時說「借過」','討論車上的禮儀（讓座、小聲說話）']],g:'搭乘大眾運輸時練習先下後上，回來分享。'},
+tr4:{n:'和家人走散、站著哭的人',t:'人・孤單的身影（分離不安）',p:'一個人站在人群中哭，代表和依靠的人分開了，好害怕。你選了這個人：也許你很擔心和家人分開。事先知道走散時怎麼做，心裡會安定很多。',q:'「在人很多的地方和家人走散，你會怎麼做？」',sk:'走散時的安全應對',d:['站在原地，不亂跑','找穿制服的站務人員或服務台','說出家人的名字和電話'],s:['我找不到我的家人。','我家人的電話是……'],c:['走散了怎麼辦','30 分鐘','家人資料卡（姓名、電話）、站務人員照片、場地平面圖',['背熟或隨身帶著家人資料卡','認識可以求助的對象和服務台','演練走散時「停、找、說」三步','和家人約定走散時的集合點']],g:'和家人約定出門時的集合點，練習說出家人電話。'}
+});
+Object.assign(D.h8,{n:'幫盆栽澆水的人'});
+Object.assign(D.s9,{s:['對不起，我不應該笑你。','你還好嗎？我扶你起來。']});
+Object.assign(D.c4,{n:'低頭滑手機走在車站裡的人',p:'眼睛代表我們怎麼看世界。一直往下看手機，可能是螢幕裡的世界比較好玩、比較輕鬆。可是走在車站裡，抬起頭才看得見月台邊緣、人群和要搭的車。',d:['走路時把手機收起來','在月台上站在黃線後面','和家人約定使用時間，用計時器提醒'],c:['抬頭看世界','25 分鐘','計時器、3C 約定單、車站與路口照片',['比較低頭走路和抬頭走路會看見的東西','練習在月台和路口抬頭觀察','寫下自己的 3C 約定（何時、多久、在哪裡）','模擬時間到就關機，練習說句型']]});
+
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let st={scene:'home',sel:null,open:false,log:[],seen:[]};
+const catOf=s=>Object.keys(CATS).find(c=>CATS[c].subs.includes(s));
+let st={scene:'living',sel:null,open:false,log:[],seen:[]};
 
 function draw(){
- const sc=S[st.scene];
- $('scene').innerHTML=DEFS+`<g class="bg scn">${sc.bg}</g>`+sc.figs.map(f=>{if(f.id)f.n=D[f.id].n;return person(f)}).join('')+`<g class="bg scn">${sc.fg}</g>`;
- $('scene').setAttribute('aria-label',sc.label+'場景，共 '+sc.figs.filter(f=>f.id).length+' 個可以點選的人');
- document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===st.scene));
+ const sc=S[st.scene],cat=catOf(st.scene);
+ $('scene').innerHTML=`<g class="bg scn">${sc.bg}</g>`+sc.figs.map(f=>{if(typeof f==='string')return `<g class="bg scn">${f}</g>`;if(f.id)f.n=D[f.id].n;return person(f)}).join('')+`<g class="bg scn">${sc.fg}</g>`;
+ $('scene').setAttribute('aria-label',CATS[cat].label+'・'+sc.label+'，共 '+sc.figs.filter(f=>f.id).length+' 個可以點選的人');
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===cat));
+ $('subs').innerHTML=CATS[cat].subs.map(k=>`<button type="button" role="tab" data-sub="${k}" aria-selected="${k===st.scene}">${S[k].label}</button>`).join('');
  mark();
 }
 function mark(){
@@ -525,11 +705,16 @@ function pick(id){
  st.sel=id;st.open=false;
  if(!st.seen.includes(id))st.seen.push(id);
  const now=new Date();
- st.log.push({n:D[id].n,t:D[id].t,sc:S[st.scene].label,at:now.getHours()+':'+String(now.getMinutes()).padStart(2,'0')});
+ st.log.push({n:D[id].n,t:D[id].t,sc:CATS[catOf(st.scene)].label+'・'+S[st.scene].label,at:now.getHours()+':'+String(now.getMinutes()).padStart(2,'0')});
  mark();show();drawLog();save();
  if(innerWidth<1100){const r=$('panel').getBoundingClientRect();if(r.top>innerHeight*.6)$('panel').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 }
-function go(s){if(!S[s]||s===st.scene&&$('scene').childElementCount)return;st.scene=s;draw();save()}
+function go(s){
+ if(CATS[s])s=CATS[s].subs[0];
+ if(!S[s]||s===st.scene&&$('scene').childElementCount)return;
+ st.scene=s;draw();save();
+ if(location.hash.slice(1)!==s)history.replaceState(null,'','#'+s);
+}
 function planText(d){
  return `【${d.n}】（${d.t}）\n心理投射短評：${d.p}\n老師可以問：${d.q}\n目標技巧：${d.sk}\n建議做法：\n${d.d.map((x,i)=>`${i+1}. ${x}`).join('\n')}\n句型卡：${d.s.map(x=>'「'+x+'」').join('、')}\n課程活動：${d.c[0]}（${d.c[1]}）\n材料：${d.c[2]}\n流程：\n${d.c[3].map((x,i)=>`${i+1}. ${x}`).join('\n')}\n帶回生活：${d.g}`;
 }
@@ -539,7 +724,8 @@ async function copy(txt,el){
 
 $('scene').addEventListener('click',e=>{const g=e.target.closest('.fig');if(g)pick(g.dataset.id)});
 $('scene').addEventListener('keydown',e=>{const g=e.target.closest('.fig');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g.dataset.id)}});
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{go(b.dataset.s);history.replaceState(null,'','#'+b.dataset.s)}));
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.s)));
+$('subs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.sub)});
 addEventListener('hashchange',()=>go(location.hash.slice(1)));
 $('next').addEventListener('click',()=>{st.open=true;show();save();$('plan').querySelector('h3').scrollIntoView({block:'nearest'})});
 $('copy').addEventListener('click',()=>copy(planText(D[st.sel]),$('cpok')));
@@ -548,8 +734,8 @@ $('logclr').addEventListener('click',()=>{st.log=[];st.seen=[];mark();drawLog();
 addEventListener('claude:export',e=>e.detail.setRows('#loglist',st.log.map((l,i)=>({'順序':String(i+1),'時間':l.at,'場景':l.sc,'人物':l.n,'屋樹人象徵':l.t}))));
 
 function start(d){
- if(d&&d.scene)st=Object.assign(st,d);
- const h=location.hash.slice(1);if(S[h])st.scene=h;
+ if(d&&S[d.scene])st=Object.assign(st,d);
+ let h=location.hash.slice(1);if(CATS[h])h=CATS[h].subs[0];if(S[h])st.scene=h;
  draw();show();drawLog();
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
