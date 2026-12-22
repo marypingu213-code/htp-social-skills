@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>屋樹人社會技巧課</title>
-<meta name="claude:search" content="以屋樹人繪圖測驗（HTP）的房子、樹、人象徵設計的特殊教育社會技巧互動教材。畫面是家裡、學校、社區三個插畫場景，裡面有許多做著不同動作的人物；學生點選任何一個人，會先看到心理投射短評與引導提問，再看到可操作的建議做法、句型卡與課程活動。像一本可以點的繪本，也是社交技巧教案庫。">
+<meta name="claude:search" content="以屋樹人繪圖測驗（HTP）的房子、樹、人象徵設計的特殊教育社會技巧互動教材。畫面是家裡、學校、社區三個黑白線條插畫場景，裡面有許多做著不同動作的人物；學生點選任何一個人，會先看到心理投射短評與引導提問，再看到可操作的建議做法、句型卡與課程活動。像一本可以點的繪本，也是社交技巧教案庫。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -34,21 +34,26 @@ header p{margin:6px 0 0;color:var(--soft);max-width:62ch}
 nav{display:flex;gap:8px;flex-wrap:wrap}
 nav button{font:inherit;font-size:17px;min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 nav button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-button:focus-visible,.fig:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.fig:focus{outline:none}.fig:focus-visible .ring{opacity:.45}
 main{display:grid;gap:20px;padding-bottom:28px}
 @media(min-width:1100px){main{grid-template-columns:minmax(0,1.75fr) minmax(340px,1fr);align-items:start}#panel{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
-.stage{border-radius:18px;overflow:hidden;background:var(--sky2);box-shadow:0 1px 0 var(--line)}
+.stage{border-radius:18px;overflow:hidden;background:#fff;border:2px solid var(--line)}
 .sc{overflow-x:auto}
 .sc svg{display:block;width:100%;min-width:680px;height:auto}
 .hint{margin:10px 2px 0;color:var(--soft);font-size:15px}
-.bg{pointer-events:none}
+.bg,.deco{pointer-events:none}
+#scene .scn *{fill:#fff;stroke:#222;stroke-width:1.5;stroke-linejoin:round}
+#scene .scn text{fill:#222;stroke:none}
+#scene .scn .leaf2,#scene .scn .sun{display:none}
+#scene .mono *{fill:#fff;stroke:#222;stroke-width:1.5}
 .fig{cursor:pointer}
-.fig .ring{fill:var(--acc);opacity:.22;transition:opacity .2s}
+.fig .ring{fill:#222;opacity:.08;transition:opacity .2s}
 .fig .tip{opacity:0;transition:opacity .2s}
-.fig:hover .ring,.fig:focus-visible .ring{opacity:.6}
+.fig:hover .ring,.fig:focus-visible .ring{opacity:.3}
 .fig:hover .tip,.fig:focus-visible .tip{opacity:1}
-.fig.seen .ring{fill:var(--blue);opacity:.35}
-.fig.on .ring{fill:var(--acc);opacity:1}
+.fig.seen .ring{opacity:.18}
+.fig.on .ring{opacity:.55}
 .fig .body{transition:transform .25s}
 .fig:hover .body{transform:translateY(-3px)}
 .sh{fill:#000;opacity:.13}
@@ -137,7 +142,7 @@ footer{padding-top:18px;padding-bottom:28px;color:var(--soft);font-size:14px}
 <main class="band">
   <div>
     <div class="stage"><div class="sc"><svg id="scene" viewBox="0 0 1200 660" role="img" aria-label="場景插畫"></svg></div></div>
-    <p class="hint" id="hint">畫面裡每一個人都可以點。手機上可以左右滑動畫面。</p>
+    <p class="hint" id="hint">畫面是黑白線條，每一個人都可以點。不用想太多，選第一眼注意到的人。手機上可以左右滑動畫面。</p>
   </div>
 
   <aside id="panel" aria-live="polite">
@@ -244,10 +249,6 @@ footer{padding-top:18px;padding-bottom:28px;color:var(--soft);font-size:14px}
 
 <script>
 {
-const SK=['#f6d3b3','#e7b48a','#c68c5e','#9a6744','#f1c9a5','#7b4f33'];
-const SH=['#3d8bd9','#e2553f','#f2b33d','#3fae94','#8a6fd1','#ef7fa8','#5f7485','#2f9e6a','#f08a3c'];
-const PA=['#34456a','#5b5f68','#2f3a4a','#7a5a3a','#4a6587'];
-const HC=['#2b2320','#4a3324','#1d1d24','#6b4a2e'];
 
 const LEGS={
  st:[[-5,-18,-6,0],[5,-18,6,0]],walk:[[-3,-18,-10,0],[6,-18,11,0]],run:[[-8,-20,-20,-6],[10,-22,15,0]],
@@ -291,25 +292,19 @@ const POSE={
  sill:{A:[[-13,-50,-14,-38],[16,-58,23,-60]],L:'st'}
 };
 const pl=(p,c,w)=>`<polyline points="${p}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-const HAIR=[
- 'M-13.6,-82C-15,-98 15,-98 13.6,-82C9,-89 -3,-90 -13.6,-82Z',
- 'M-13.6,-80C-15,-99 15,-99 13.6,-80L11,-86L6,-82L2,-87L-3,-82L-7,-87L-12,-82Z',
- 'M-14,-84a5,5 0 0 1 6,-8a6,6 0 0 1 10,-2a5,5 0 0 1 9,4a5,5 0 0 1 3,7C8,-90 -6,-90 -14,-84Z'
-];
 const MOUTH={
- smile:'<path d="M-4,-75q4,4 8,0" fill="none" stroke="#5a2a22" stroke-width="1.6" stroke-linecap="round"/>',
- sad:'<path d="M-4,-72.5q4,-4 8,0" fill="none" stroke="#5a2a22" stroke-width="1.6" stroke-linecap="round"/>',
- flat:'<path d="M-3.5,-74h7" stroke="#5a2a22" stroke-width="1.6" stroke-linecap="round"/>',
- open:'<ellipse cx="0" cy="-73.5" rx="2.6" ry="3" fill="#5a2a22"/>',
- laugh:'<path d="M-5,-76q5,7 10,0z" fill="#5a2a22"/>'
+ smile:'<path d="M-4,-75q4,4 8,0" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round"/>',
+ sad:'<path d="M-4,-72.5q4,-4 8,0" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round"/>',
+ flat:'<path d="M-3.5,-74h7" stroke="#222" stroke-width="1.6" stroke-linecap="round"/>',
+ open:'<ellipse cx="0" cy="-73.5" rx="2.6" ry="3" fill="#222"/>',
+ laugh:'<path d="M-5,-76q5,7 10,0z" fill="#222"/>'
 };
 function face(e){
  let ey=e==='down'?-78.5:-80, s='';
  if(e==='calm')s+='<path d="M-6.5,-80q2,-2 4,0M2.5,-80q2,-2 4,0" fill="none" stroke="#2b2b33" stroke-width="1.5" stroke-linecap="round"/>';
  else s+=`<circle cx="-4.5" cy="${ey}" r="1.8" fill="#2b2b33"/><circle cx="4.5" cy="${ey}" r="1.8" fill="#2b2b33"/>`;
- s+='<circle cx="-8.5" cy="-75" r="2.6" fill="#ff7c7c" opacity=".35"/><circle cx="8.5" cy="-75" r="2.6" fill="#ff7c7c" opacity=".35"/>';
- if(e==='angry'||e==='upset')s+='<path d="M-7.5,-86l5,2M7.5,-86l-5,2" stroke="#2b2b33" stroke-width="1.6" stroke-linecap="round"/>';
- if(e==='cry')s+='<path d="M-5,-78q-1.5,4 0,6q1.5,-2 0,-6M5,-78q-1.5,4 0,6q1.5,-2 0,-6" fill="#6fc3ff"/>';
+  if(e==='angry'||e==='upset')s+='<path d="M-7.5,-86l5,2M7.5,-86l-5,2" stroke="#2b2b33" stroke-width="1.6" stroke-linecap="round"/>';
+ if(e==='cry')s+='<path d="M-5,-78q-1.5,4 0,6q1.5,-2 0,-6M5,-78q-1.5,4 0,6q1.5,-2 0,-6" fill="#fff" stroke="#222" stroke-width="1"/>';
  const m={angry:'flat',upset:'open',cry:'sad',worry:'sad',calm:'smile',down:'flat',wow:'open'}[e]||e||'smile';
  return s+MOUTH[m];
 }
@@ -333,19 +328,21 @@ function prop(t,h,dy){
  return '';
 }
 function person(o){
- const p=POSE[o.pose],L=LEGS[p.L],dy=p.dy||0,v=o.v||[0,0,0,0];
- const k=SK[v[0]],sh=SH[v[1]],pa=PA[v[2]],hs=v[3]%3,hc=o.old?'#c9c9cf':HC[v[3]%4];
+ const p=POSE[o.pose],L=LEGS[p.L],dy=p.dy||0,K='#222';
+ const tube=(pts,w)=>pl(pts,K,w+3)+pl(pts,'#fff',w);
  let g='';
- L.forEach((l,i)=>{const hx=i?5:-5;g+=pl(`${hx},${-36+dy} ${l[0]},${l[1]} ${l[2]},${l[3]}`,pa,7.5)+`<ellipse cx="${l[2]+2}" cy="${l[3]-1}" rx="5" ry="2.8" fill="#3a3a44"/>`});
- let u=`<rect x="-3" y="-71" width="6" height="6" fill="${k}"/><path d="M-10,-66Q0,-70 10,-66L12,-34Q0,-31 -12,-34Z" fill="${sh}"/>`;
- (o.props||[]).forEach(t=>{if(t==='bag')u+=prop(t,[0,0],dy)});
- p.A.forEach((a,i)=>{const sx=i?9:-9,pts=`${sx},-63 ${a[0]},${a[1]} ${a[2]},${a[3]}`;u+=pl(pts,'rgba(0,0,0,.18)',8.5)+pl(pts,sh,6.5)+`<circle cx="${a[2]}" cy="${a[3]}" r="3.3" fill="${k}"/>`});
- u+=`<circle cx="0" cy="-81" r="13" fill="${k}"/><path d="${HAIR[hs]}" fill="${hc}"/>`+face(o.face);
- (o.props||[]).forEach(t=>{if(t!=='bag')u+=prop(t,p.A[1].slice(2),dy)});
+ L.forEach((l,i)=>{const hx=i?5:-5;g+=tube(`${hx},${-36+dy} ${l[0]},${l[1]} ${l[2]},${l[3]}`,6.5)+`<ellipse cx="${l[2]+2}" cy="${l[3]-1}" rx="5.5" ry="3" fill="#fff" stroke="${K}" stroke-width="1.8"/>`});
+ let u=`<path d="M-10,-66Q0,-71 10,-66L12,-34Q0,-31 -12,-34Z" fill="#fff" stroke="${K}" stroke-width="2"/>`;
+ let pr=(o.props||[]).filter(t=>t==='bag').map(t=>prop(t,[0,0],dy)).join('');
+ u+=pr?`<g class="mono">${pr}</g>`:'';
+ p.A.forEach((a,i)=>{const sx=i?9:-9;u+=tube(`${sx},-63 ${a[0]},${a[1]} ${a[2]},${a[3]}`,5.5)+`<circle cx="${a[2]}" cy="${a[3]}" r="3.4" fill="#fff" stroke="${K}" stroke-width="1.8"/>`});
+ u+=`<circle cx="0" cy="-81" r="13.5" fill="#fff" stroke="${K}" stroke-width="2.2"/>`+face(o.face);
+ pr=(o.props||[]).filter(t=>t!=='bag').map(t=>prop(t,p.A[1].slice(2),dy)).join('');
+ u+=pr?`<g class="mono">${pr}</g>`:'';
  const s=o.s||1;
  const body=`<g class="body">${g}<g transform="translate(0,${dy}) rotate(${p.lean||0},0,-36)">${u}</g></g>`;
  const tr=`translate(${o.x},${o.y}) scale(${o.f?-s:s},${s})`;
- if(!o.id)return `<g class="bg" transform="${tr}"><ellipse class="sh" cx="0" cy="1" rx="17" ry="4"/>${body}</g>`;
+ if(!o.id)return `<g class="deco" transform="${tr}">${body}</g>`;
  return `<g class="fig" data-id="${o.id}" tabindex="0" role="button" aria-label="${o.n}" transform="${tr}"><rect x="-26" y="-108" width="52" height="114" fill="transparent"/><ellipse class="ring" cx="0" cy="1" rx="24" ry="6.5"/>${body}</g>`;
 }
 
@@ -411,7 +408,7 @@ figs:[
  {x:848,y:468,s:.82,pose:'sit',face:'smile',v:[1,6,2,0]},
  {id:'s1',x:1000,y:468,s:.82,pose:'raise',face:'laugh',v:[3,2,0,1]},
  {id:'s12',x:186,y:500,pose:'read',face:'calm',props:['book'],v:[0,4,1,0]},
- {id:'s4',x:318,y:474,pose:'peek',face:'worry',v:[4,3,2,2]},
+ {id:'s4',x:328,y:474,pose:'peek',face:'worry',v:[4,3,2,2]},
  {id:'s11',x:566,y:520,pose:'cry',face:'cry',v:[2,0,4,3]},
  {id:'s3',x:62,y:640,pose:'watch',face:'flat',v:[1,8,0,1]},
  {id:'s2',x:452,y:608,f:1,pose:'kick',face:'laugh',v:[5,1,3,0]},
@@ -500,7 +497,7 @@ let st={scene:'home',sel:null,open:false,log:[],seen:[]};
 
 function draw(){
  const sc=S[st.scene];
- $('scene').innerHTML=DEFS+`<g class="bg">${sc.bg}</g>`+sc.figs.map(f=>{if(f.id)f.n=D[f.id].n;return person(f)}).join('')+`<g class="bg">${sc.fg}</g>`;
+ $('scene').innerHTML=DEFS+`<g class="bg scn">${sc.bg}</g>`+sc.figs.map(f=>{if(f.id)f.n=D[f.id].n;return person(f)}).join('')+`<g class="bg scn">${sc.fg}</g>`;
  $('scene').setAttribute('aria-label',sc.label+'場景，共 '+sc.figs.filter(f=>f.id).length+' 個可以點選的人');
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===st.scene));
  mark();
